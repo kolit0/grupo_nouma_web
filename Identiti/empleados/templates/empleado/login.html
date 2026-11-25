@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Iniciar Sesión | Identiti Grupo Nouma{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
+  <!-- Malla de Luz de Fondo (Efecto Visual Corporativo) -->
+  <div class="absolute -top-40 -left-40 w-96 h-96 bg-sky-600/15 rounded-full blur-[120px] pointer-events-none"></div>
+  <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-cyan-500/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+  <div class="w-full max-w-md relative z-10">
+    <!-- Tarjeta Principal Glassmorphic -->
+    <div class="glass-card rounded-3xl p-8 sm:p-10 shadow-2xl border border-white/10">
+      
+      <!-- Logo Oficial e Identidad -->
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center bg-white p-3.5 rounded-2xl shadow-md mb-4">
+          <img src="{% static 'img/brand/logo-grupo-nouma.jpeg' %}" onerror="this.onerror=null; this.src='/assets/images/brand/logo-grupo-nouma.jpeg';" alt="Grupo Nouma" width="1284" height="702" class="h-12 w-auto object-contain" />
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight text-white">Panel Identiti</h1>
+        <p class="text-xs text-sky-400 font-medium tracking-wide uppercase mt-1">Gestión de Carnets y Credenciales</p>
+      </div>
+
+      <!-- Alerta de Error -->
+      {% if error_message %}
+      <div class="mb-6 p-4 rounded-xl bg-rose-950/80 border border-rose-500/40 text-rose-200 text-sm flex items-center gap-3">
+        <i class="bi bi-shield-x text-lg text-rose-400"></i>
+        <span>{{ error_message }}</span>
+      </div>
+      {% endif %}
+
+      <!-- Formulario de Acceso -->
+      <form method="POST" action="{% url 'login' %}" class="space-y-5">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}" />
+
+        <div>
+          <label for="username" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+            Usuario Administrador
+          </label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 pointer-events-none">
+              <i class="bi bi-person text-base"></i>
+            </span>
+            <input
+              type="text"
+              name="username"
+              id="username"
+              required
+              autofocus
+              autocomplete="username"
+              spellcheck="false"
+              autocorrect="off"
+              autocapitalize="none"
+              placeholder="admin"
+              class="glass-input w-full pl-10 pr-4 py-3 rounded-xl text-sm text-white placeholder-slate-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="password" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+            Contraseña
+          </label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 pointer-events-none">
+              <i class="bi bi-lock text-base" aria-hidden="true"></i>
+            </span>
+            <input
+              type="password"
+              name="password"
+              id="password"
+              required
+              autocomplete="current-password"
+              placeholder="••••••••••••"
+              class="glass-input w-full pl-10 pr-11 py-3 rounded-xl text-sm text-white placeholder-slate-500" />
+            <button
+              type="button"
+              id="toggle-password-btn"
+              aria-label="Mostrar contraseña"
+              aria-pressed="false"
+              class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-white transition-colors">
+              <i id="eye-icon" class="bi bi-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-4 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 shadow-lg shadow-sky-600/30 transition-all duration-200 transform active:scale-[0.98] flex items-center justify-center gap-2">
+          <span>Ingresar al Sistema</span>
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </button>
+      </form>
+
+      <!-- Enlace Retorno -->
+      <div class="mt-8 pt-6 border-t border-white/5 text-center">
+        <a href="/" class="text-xs text-slate-400 hover:text-sky-400 transition-colors inline-flex items-center gap-1.5">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          <span>Volver al portal corporativo</span>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Firma de Seguridad -->
+    <div class="text-center mt-6 text-xs text-slate-500">
+      &copy; 2026 Grupo Nouma &bull; Acceso restringido para personal autorizado
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('toggle-password-btn')?.addEventListener('click', function () {
+    const input = document.getElementById('password');
+    const icon = document.getElementById('eye-icon');
+    const isPassword = input.type === 'password';
+    input.type = isPassword ? 'text' : 'password';
+    icon.classList.toggle('bi-eye', !isPassword);
+    icon.classList.toggle('bi-eye-slash', isPassword);
+    this.setAttribute('aria-pressed', String(isPassword));
+    this.setAttribute('aria-label', isPassword ? 'Ocultar contraseña' : 'Mostrar contraseña');
+  });
+</script>
+{% endblock %}
+

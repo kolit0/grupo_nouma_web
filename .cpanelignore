@@ -1,0 +1,30 @@
+# ==============================================================================
+# .cpanelignore para Despliegues Automáticos en cPanel HostingSSI
+# ==============================================================================
+
+.git
+.gitignore
+.gitattributes
+.cpanelignore
+.cpanel.yml
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.*
+api/.env
+api/data/*.sqlite3
+api/data/*.db
+api/data/.secret_key
+Identiti/db.sqlite3
+Identiti/venv
+error_log
+*.log
+.DS_Store
+Thumbs.db
+[Dd]esktop.ini
+.vscode
+.idea
+*.ps1
+

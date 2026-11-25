@@ -1,0 +1,269 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Emitir Nuevo Carnet | Identiti Grupo Nouma{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-[#050e1d] text-slate-100 flex flex-col py-8 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-4xl mx-auto w-full">
+
+    <!-- Encabezado con Enlace Retorno -->
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <a href="{% url 'listar_empleados' %}" class="inline-flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-sky-400 transition-colors mb-2">
+          <i class="bi bi-arrow-left"></i>
+          <span>Volver a la lista de carnets</span>
+        </a>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Emitir Nuevo Carnet</h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">Complete la información para generar la credencial corporativa en Identiti.</p>
+      </div>
+    </div>
+
+    <!-- Formulario Principal -->
+    <form method="POST" action="{% url 'registrar_empleado' %}" enctype="multipart/form-data" class="space-y-6">
+      {% csrf_token %}
+
+      <!-- Sección 1: Datos Personales y Laborales -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border border-white/10 shadow-xl space-y-6">
+        <div class="border-b border-white/10 pb-4">
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="bi bi-person-lines-fill text-sky-400"></i>
+            <span>Información del Colaborador</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+          <!-- Código de Credencial / Carnet (Opcional) -->
+          <div class="sm:col-span-2 p-4 rounded-xl bg-white/[0.03] border border-white/10">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <label for="codigo_empleado" class="block text-xs font-bold text-slate-200 uppercase tracking-wider">
+                  Código de Carnet / Credencial Personalizado (Opcional)
+                </label>
+                <p class="text-[11px] text-slate-400 mt-0.5">
+                  Si el carnet ya está impreso con un número o código específico, ingréselo aquí (ej. <span class="font-mono text-sky-400 font-bold">GN-000033</span> o <span class="font-mono text-sky-400 font-bold">33</span>). Si lo deja vacío, se asignará correlativo automático.
+                </p>
+              </div>
+              <div class="w-full sm:w-60">
+                <input
+                  type="text"
+                  name="codigo_empleado"
+                  id="codigo_empleado"
+                  placeholder="Automático (GN-00000X)"
+                  class="glass-input w-full px-4 py-2.5 rounded-xl text-sm font-mono text-white tracking-wider text-center border-white/20 uppercase" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Nombre -->
+          <div>
+            <label for="nombre_empleado" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Nombres <span class="text-rose-400">*</span>
+            </label>
+            <input
+              type="text"
+              name="nombre_empleado"
+              id="nombre_empleado"
+              required
+              placeholder="Ej. Carlos Eduardo"
+              class="glass-input w-full px-4 py-2.5 rounded-xl text-sm text-white placeholder-slate-500" />
+          </div>
+
+          <!-- Apellido -->
+          <div>
+            <label for="apellido_empleado" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Apellidos <span class="text-rose-400">*</span>
+            </label>
+            <input
+              type="text"
+              name="apellido_empleado"
+              id="apellido_empleado"
+              required
+              placeholder="Ej. Mendoza Silva"
+              class="glass-input w-full px-4 py-2.5 rounded-xl text-sm text-white placeholder-slate-500" />
+          </div>
+
+          <!-- Cargo -->
+          <div>
+            <label for="cargo_empleado" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Cargo / Posición <span class="text-rose-400">*</span>
+            </label>
+            <input
+              type="text"
+              name="cargo_empleado"
+              id="cargo_empleado"
+              required
+              placeholder="Ej. Gerente de Operaciones"
+              class="glass-input w-full px-4 py-2.5 rounded-xl text-sm text-white placeholder-slate-500" />
+          </div>
+
+          <!-- Género -->
+          <div>
+            <label for="genero_empleado" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Género
+            </label>
+            <select
+              name="genero_empleado"
+              id="genero_empleado"
+              class="glass-input w-full px-4 py-2.5 rounded-xl text-sm text-white bg-[#07192f]">
+              <option value="Masculino">Masculino</option>
+              <option value="Femenino">Femenino</option>
+              <option value="Otro">Otro</option>
+            </select>
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label for="email_empleado" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Correo Electrónico <span class="text-rose-400">*</span>
+            </label>
+            <input
+              type="email"
+              name="email_empleado"
+              id="email_empleado"
+              required
+              placeholder="carlos.mendoza@gruponouma.com"
+              class="glass-input w-full px-4 py-2.5 rounded-xl text-sm text-white placeholder-slate-500" />
+          </div>
+
+          <!-- Teléfono -->
+          <div>
+            <label for="telefono_empleado" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Teléfono de Contacto <span class="text-rose-400">*</span>
+            </label>
+            <input
+              type="text"
+              name="telefono_empleado"
+              id="telefono_empleado"
+              required
+              placeholder="+58 414 1234567"
+              class="glass-input w-full px-4 py-2.5 rounded-xl text-sm text-white placeholder-slate-500" />
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Sección 2: Fotos, Código QR y Logos -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border border-white/10 shadow-xl space-y-6">
+        <div class="border-b border-white/10 pb-4">
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="bi bi-images text-sky-400"></i>
+            <span>Fotografía, Código QR y Filiales</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          
+          <!-- Foto del Empleado -->
+          <div class="space-y-3">
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
+              Fotografía del Colaborador
+            </label>
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/10 flex items-center gap-4">
+              <div class="w-16 h-16 rounded-full overflow-hidden bg-slate-800 border border-white/10 flex-shrink-0 flex items-center justify-center">
+                <img id="preview-foto" src="{% static 'img/avatar.png' %}" alt="Vista previa" class="w-full h-full object-cover object-top" />
+              </div>
+              <div class="flex-1 min-w-0">
+                <input
+                  type="file"
+                  name="foto_empleado"
+                  id="foto_empleado"
+                  accept="image/*"
+                  onchange="previewImage(this, 'preview-foto')"
+                  class="block w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-600 file:text-white hover:file:bg-sky-500 cursor-pointer" />
+                <p class="text-[11px] text-slate-500 mt-1">JPG, PNG o WEBP. Fondo claro recomendado.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Código QR -->
+          <div class="space-y-3">
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
+              Código QR (Opcional)
+            </label>
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/10 flex items-center gap-4">
+              <div class="w-16 h-16 rounded-xl bg-white p-1 border border-white/10 flex-shrink-0 flex items-center justify-center">
+                <img id="preview-qr" src="{% static 'img/avatar.png' %}" alt="Vista previa QR" class="w-full h-full object-contain" />
+              </div>
+              <div class="flex-1 min-w-0">
+                <input
+                  type="file"
+                  name="foto_qr"
+                  id="foto_qr"
+                  accept="image/*"
+                  onchange="previewImage(this, 'preview-qr')"
+                  class="block w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white/10 file:text-slate-200 hover:file:bg-white/20 cursor-pointer" />
+                <p class="text-[11px] text-sky-400 mt-1">
+                  <i class="bi bi-info-circle"></i> Si lo dejas vacío, el sistema lo genera automáticamente.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Logos de Empresas Asignadas -->
+        <div class="pt-4 border-t border-white/5 space-y-4">
+          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
+            Logotipos de Empresas / Filiales Asignadas
+          </label>
+          <p class="text-xs text-slate-400">
+            Adjunte el logotipo de la empresa filial a la que pertenece el colaborador:
+          </p>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Empresa Principal (Logo 1)</label>
+              <input
+                type="file"
+                name="fotos_empresa"
+                accept="image/*"
+                class="block w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white/10 file:text-slate-200 hover:file:bg-white/20" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Empresa Adicional (Logo 2)</label>
+              <input
+                type="file"
+                name="2"
+                accept="image/*"
+                class="block w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white/10 file:text-slate-200 hover:file:bg-white/20" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Botones de Acción -->
+      <div class="flex items-center justify-end gap-3 pt-4">
+        <a
+          href="{% url 'listar_empleados' %}"
+          class="py-3 px-5 rounded-xl font-semibold text-xs sm:text-sm text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
+          Cancelar
+        </a>
+        <button
+          type="submit"
+          class="py-3 px-6 rounded-xl font-semibold text-xs sm:text-sm text-white bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 shadow-lg shadow-sky-600/30 transition-all flex items-center gap-2">
+          <i class="bi bi-check-lg text-base"></i>
+          <span>Guardar y Emitir Carnet</span>
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+<script>
+  function previewImage(input, previewId) {
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById(previewId).src = e.target.result;
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+</script>
+{% endblock %}

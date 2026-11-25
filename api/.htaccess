@@ -1,0 +1,14 @@
+# Seguridad de directorio API (CloudLinux Passenger / Apache cPanel)
+Options -Indexes
+
+# Impedir descarga directa de código Python, variables de entorno y bases SQLite
+<FilesMatch "(\.(py|pyc|sqlite3|db|env|log)$|^\.secret_key$|^\.env)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+

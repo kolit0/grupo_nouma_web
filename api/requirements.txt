@@ -1,0 +1,3 @@
+# Driver MySQL puro en Python (100% compatible con CloudLinux cPanel sin compilador C)
+PyMySQL==1.1.1
+

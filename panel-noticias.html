@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consola de Noticias y Atención | Grupo Nouma</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicons/favicon-32x32.png" />
+  <link rel="shortcut icon" href="./assets/images/favicons/favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/css/tailwind.min.css" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    dialog:modal {
+      margin: auto;
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-100 text-slate-900 min-h-screen">
+
+  <!-- =====================================================================
+       PANTALLA DE INICIO DE SESIÓN SEGURO
+       ===================================================================== -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center px-4 py-12 bg-[#07192f]">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-8 sm:p-10">
+      <div class="text-center mb-7">
+        <a href="./index.html" class="inline-block mb-4">
+          <img src="./assets/images/brand/logo-grupo-nouma.jpeg" alt="Grupo Nouma" width="1284" height="702" class="h-14 w-auto mx-auto object-contain" />
+        </a>
+        <h1 class="text-2xl font-extrabold text-slate-900">Panel de Gestión Web</h1>
+        <p class="text-xs text-slate-500 mt-1">Administración de Sala de Prensa y Solicitudes</p>
+      </div>
+
+      <div id="login-alert" class="hidden mb-4 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium"></div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label for="login-user" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Usuario</label>
+          <input id="login-user" type="text" required autocomplete="username" spellcheck="false" autocorrect="off" autocapitalize="none" placeholder="admin"
+                 class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <div>
+          <label for="login-pass" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Contraseña</label>
+          <input id="login-pass" type="password" required autocomplete="current-password" placeholder="••••••••••••"
+                 class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <button id="login-btn" type="submit"
+                class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-md transition-all">
+          Ingresar al Panel
+        </button>
+      </form>
+
+      <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+        <a href="./index.html" class="text-xs font-semibold text-slate-500 hover:text-sky-600">
+          ← Volver al portal principal
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CONSOLA ADMINISTRATIVA AUTENTICADA
+       ===================================================================== -->
+  <div id="dashboard-screen" class="hidden min-h-screen flex flex-col">
+    <header class="bg-[#07192f] text-white border-b border-slate-800 sticky top-0 z-40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img src="./assets/images/brand/logo-grupo-nouma.jpeg" alt="Nouma" width="1284" height="702" class="h-9 w-auto bg-white p-1 rounded-lg object-contain" />
+          <div>
+            <p class="text-sm font-extrabold leading-none">Gestor Corporativo</p>
+            <p id="admin-welcome" class="text-[11px] text-sky-300 mt-0.5">Sesión activa</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="./News.html" target="_blank"
+             class="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold">
+            Ver Sala de Prensa ↗
+          </a>
+          <button id="logout-btn" type="button"
+                  class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold">
+            Cerrar Sesión
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 flex-grow">
+      <!-- Pestañas Superiores -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+        <div class="inline-flex p-1 rounded-2xl bg-slate-200">
+          <button type="button" data-dash-tab="noticias"
+                  class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-sm">
+            Noticias Publicadas
+          </button>
+          <button type="button" data-dash-tab="contactos"
+                  class="px-5 py-2.5 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900">
+            Solicitudes y Postulaciones
+          </button>
+          <button type="button" data-dash-tab="seguridad"
+                  class="px-5 py-2.5 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900">
+            Seguridad
+          </button>
+        </div>
+
+        <button id="btn-nueva-noticia" type="button"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm">
+          <span>+ Nueva Noticia</span>
+        </button>
+      </div>
+
+      <div id="dash-toast" class="hidden mb-6 p-4 rounded-xl text-sm font-medium"></div>
+
+      <!-- TAB 1: GESTIÓN DE NOTICIAS -->
+      <section id="tab-noticias" class="space-y-6">
+        <!-- Formulario Crear / Editar Noticia -->
+        <div id="editor-card" class="hidden bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div class="flex items-center justify-between mb-6">
+            <h2 id="editor-title" class="text-xl font-extrabold text-slate-900">Nueva Publicación</h2>
+            <button id="btn-cancelar-editor" type="button" class="text-xs font-bold text-slate-500 hover:text-slate-800">
+              Cancelar ✕
+            </button>
+          </div>
+
+          <form id="news-editor-form" class="space-y-5">
+            <input type="hidden" id="edit-id" value="" />
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div class="md:col-span-2">
+                <label for="edit-titulo" class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Título de la Noticia *</label>
+                <input id="edit-titulo" type="text" required maxlength="250"
+                       class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+              </div>
+
+              <div>
+                <label for="edit-categoria" class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Categoría *</label>
+                <input id="edit-categoria" type="text" list="cat-suggestions" required value="Corporativo"
+                       class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+                <datalist id="cat-suggestions">
+                  <option value="Calidad y Formación"></option>
+                  <option value="Seguridad Industrial"></option>
+                  <option value="Comercio y Logística"></option>
+                  <option value="Suministros Químicos"></option>
+                  <option value="Innovación Industrial"></option>
+                </datalist>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div>
+                <label for="edit-autor" class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Autor / Filial *</label>
+                <input id="edit-autor" type="text" required value="Grupo Nouma"
+                       class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+              </div>
+
+              <div>
+                <label for="edit-fecha" class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Fecha de Publicación *</label>
+                <input id="edit-fecha" type="date" required
+                       class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="edit-estado" class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Estado</label>
+                  <select id="edit-estado" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+                    <option value="publicado">Publicado</option>
+                    <option value="borrador">Borrador</option>
+                  </select>
+                </div>
+                <div class="flex items-end pb-2">
+                  <label for="edit-destacada" class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-700">
+                    <input id="edit-destacada" type="checkbox" class="w-4 h-4 rounded text-sky-600" />
+                    <span>Destacada</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Imagen Principal -->
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+              <label for="edit-imagen" class="block text-xs font-bold uppercase text-slate-700 mb-2">Imagen de Portada</label>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <input id="edit-imagen" type="text" placeholder="imagenes/foto.jpg" required
+                       class="flex-grow rounded-xl bg-white border border-slate-300 px-4 py-2.5 text-sm" />
+                <label for="file-upload-input" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer transition-colors shrink-0">
+                  <span id="upload-status-text">Subir Imagen desde PC</span>
+                  <input id="file-upload-input" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+                </label>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1.5">Formatos admitidos: JPG, PNG o WebP (máx. 6 MB).</p>
+            </div>
+
+            <div>
+              <label for="edit-resumen" class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Resumen Ejecutivo (Extracto para tarjetas) *</label>
+              <textarea id="edit-resumen" rows="2" required maxlength="500"
+                        class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none"></textarea>
+            </div>
+
+            <div>
+              <label for="edit-contenido" class="block text-xs font-bold uppercase text-slate-700 mb-1.5">
+                Contenido del Artículo * <span class="font-normal text-slate-400">(Admite párrafos &lt;p&gt;, subtítulos &lt;h3&gt; y listas &lt;ul&gt;&lt;li&gt;)</span>
+              </label>
+              <textarea id="edit-contenido" rows="8" required
+                        class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-mono focus:ring-2 focus:ring-sky-500 focus:outline-none"></textarea>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-2">
+              <button id="btn-guardar-noticia" type="submit"
+                      class="px-7 py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-extrabold shadow-sm">
+                Guardar Publicación
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tabla de Noticias -->
+        <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                  <th class="py-3.5 px-5">Noticia</th>
+                  <th class="py-3.5 px-4">Categoría</th>
+                  <th class="py-3.5 px-4">Fecha</th>
+                  <th class="py-3.5 px-4">Estado</th>
+                  <th class="py-3.5 px-5 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="admin-news-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SOLICITUDES COMERCIALES Y POSTULACIONES -->
+      <section id="tab-contactos" class="hidden">
+        <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                  <th class="py-3.5 px-5">Remitente</th>
+                  <th class="py-3.5 px-4">Canal / Área</th>
+                  <th class="py-3.5 px-4">Mensaje</th>
+                  <th class="py-3.5 px-4">Estatus</th>
+                </tr>
+              </thead>
+              <tbody id="admin-contacts-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CAMBIO DE CONTRASEÑA -->
+      <section id="tab-seguridad" class="hidden max-w-lg">
+        <div class="bg-white rounded-3xl border border-slate-200 p-7 shadow-sm">
+          <h2 class="text-lg font-extrabold text-slate-900 mb-1">Actualizar Contraseña de Administrador</h2>
+          <p class="text-xs text-slate-500 mb-5">Protegida con cifrado PBKDF2-HMAC-SHA256.</p>
+          <form id="password-form" class="space-y-4">
+            <div>
+              <label for="pw-current" class="block text-xs font-bold uppercase text-slate-700 mb-1">Contraseña Actual</label>
+              <input id="pw-current" type="password" required autocomplete="current-password" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm" />
+            </div>
+            <div>
+              <label for="pw-new" class="block text-xs font-bold uppercase text-slate-700 mb-1">Nueva Contraseña (mín. 8 caracteres)</label>
+              <input id="pw-new" type="password" required minlength="8" autocomplete="new-password" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm" />
+            </div>
+            <button type="submit" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-sky-700 text-white text-xs font-extrabold">
+              Actualizar Contraseña
+            </button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="confirm-delete-dialog" aria-labelledby="confirm-delete-title"
+          class="rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-slate-200 backdrop:bg-slate-950/60">
+    <form method="dialog" class="space-y-4">
+      <h1 id="confirm-delete-title" class="text-lg font-extrabold text-slate-900">Confirmar eliminación</h1>
+      <p class="text-sm text-slate-600">¿Está seguro de eliminar permanentemente esta noticia?</p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="submit" value="cancel" autofocus
+                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+          Cancelar
+        </button>
+        <button type="submit" value="confirm"
+                class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">
+          Eliminar
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const API_BASE = './api';
+    let sessionToken = sessionStorage.getItem('nouma_token') || '';
+    let cachedNews = [];
+
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function authHeaders() {
+      const h = { 'Content-Type': 'application/json', Accept: 'application/json' };
+      if (sessionToken) h['Authorization'] = `Bearer ${sessionToken}`;
+      return h;
+    }
+
+    function showToast(msg, ok = true) {
+      const box = document.getElementById('dash-toast');
+      box.className = ok
+        ? 'mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold'
+        : 'mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-semibold';
+      box.textContent = msg;
+      setTimeout(() => box.classList.add('hidden'), 5000);
+    }
+
+    async function checkSession() {
+      try {
+        const res = await fetch(`${API_BASE}/auth/me`, { headers: authHeaders(), credentials: 'same-origin' });
+        if (!res.ok) return false;
+        const data = await res.json();
+        document.getElementById('admin-welcome').textContent = `${data.user.nombre} (${data.user.usuario})`;
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    async function loadAdminNews() {
+      const res = await fetch(`${API_BASE}/noticias?incluir_borradores=1&limit=100`, {
+        headers: authHeaders(),
+        credentials: 'same-origin',
+      });
+      const data = await res.json();
+      cachedNews = data.noticias || [];
+      const tbody = document.getElementById('admin-news-tbody');
+
+      if (!cachedNews.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-10 text-center text-slate-400">No hay noticias registradas.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = cachedNews
+        .map(
+          (n) => `
+        <tr class="hover:bg-slate-50/80">
+          <td class="py-4 px-5">
+            <div class="font-bold text-slate-900">${esc(n.titulo)}</div>
+            <div class="text-xs text-slate-500 mt-0.5">${esc(n.autor)} ${n.destacada ? '• ★ Destacada' : ''}</div>
+          </td>
+          <td class="py-4 px-4 text-xs font-semibold text-slate-600">${esc(n.categoria)}</td>
+          <td class="py-4 px-4 text-xs text-slate-500">${esc(n.fecha_publicacion)}</td>
+          <td class="py-4 px-4">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${
+              n.estado === 'publicado' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+            }">
+              ${esc(n.estado)}
+            </span>
+          </td>
+          <td class="py-4 px-5 text-right space-x-2 whitespace-nowrap">
+            <button type="button" data-action="edit" data-news-id="${n.id}" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-sky-100 text-sky-700 text-xs font-bold">
+              Editar
+            </button>
+            <button type="button" data-action="delete" data-news-id="${n.id}" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">
+              Eliminar
+            </button>
+          </td>
+        </tr>`
+        )
+        .join('');
+    }
+
+    async function loadAdminContacts() {
+      const res = await fetch(`${API_BASE}/contactos`, { headers: authHeaders(), credentials: 'same-origin' });
+      const data = await res.json();
+      const list = data.contactos || [];
+      const tbody = document.getElementById('admin-contacts-tbody');
+
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="4" class="py-10 text-center text-slate-400">Aún no se han recibido solicitudes desde el formulario web.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list
+        .map(
+          (c) => `
+        <tr class="align-top hover:bg-slate-50/70">
+          <td class="py-4 px-5">
+            <div class="font-bold text-slate-900">${esc(c.nombre)}</div>
+            <div class="text-xs text-slate-500">${esc(c.email)} • ${esc(c.telefono)}</div>
+            ${c.empresa ? `<div class="text-xs text-sky-700 font-medium mt-0.5">${esc(c.empresa)}</div>` : ''}
+          </td>
+          <td class="py-4 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${
+              c.tipo === 'talento' ? 'bg-purple-100 text-purple-800' : 'bg-sky-100 text-sky-800'
+            }">${esc(c.tipo)}</span>
+            <div class="text-xs text-slate-600 mt-1">${esc(c.area_interes)}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${esc(c.created_at)}</div>
+          </td>
+          <td class="py-4 px-4 text-xs text-slate-700 max-w-md whitespace-pre-wrap">${esc(c.mensaje)}</td>
+          <td class="py-4 px-4">
+            <select data-contact-id="${c.id}" aria-label="Estatus de solicitud de ${esc(c.nombre)}"
+                    class="rounded-lg border border-slate-300 text-xs px-2.5 py-1.5 font-semibold">
+              <option value="nuevo" ${c.estado === 'nuevo' ? 'selected' : ''}>Nuevo</option>
+              <option value="revisado" ${c.estado === 'revisado' ? 'selected' : ''}>Revisado</option>
+              <option value="atendido" ${c.estado === 'atendido' ? 'selected' : ''}>Atendido</option>
+            </select>
+          </td>
+        </tr>`
+        )
+        .join('');
+    }
+
+    async function changeContactStatus(id, estado) {
+      const res = await fetch(`${API_BASE}/contactos/${id}/estado`, {
+        method: 'POST',
+        headers: authHeaders(),
+        credentials: 'same-origin',
+        body: JSON.stringify({ estado }),
+      });
+      if (res.ok) {
+        showToast('Estatus de solicitud actualizado.');
+      } else {
+        showToast('Error al actualizar el estatus de solicitud.', false);
+      }
+    }
+
+    function openEditor(id = null) {
+      const card = document.getElementById('editor-card');
+      card.classList.remove('hidden');
+      const today = new Date().toISOString().split('T')[0];
+
+      if (!id) {
+        document.getElementById('editor-title').textContent = 'Nueva Publicación';
+        document.getElementById('edit-id').value = '';
+        document.getElementById('edit-titulo').value = '';
+        document.getElementById('edit-categoria').value = 'Corporativo';
+        document.getElementById('edit-autor').value = 'Grupo Nouma';
+        document.getElementById('edit-fecha').value = today;
+        document.getElementById('edit-estado').value = 'publicado';
+        document.getElementById('edit-destacada').checked = false;
+        document.getElementById('edit-imagen').value = 'assets/images/brand/logo-grupo-nouma.jpeg';
+        document.getElementById('edit-resumen').value = '';
+        document.getElementById('edit-contenido').value = '<p>Escriba aquí el contenido completo de la noticia...</p>';
+      } else {
+        const n = cachedNews.find((x) => Number(x.id) === Number(id));
+        if (!n) return;
+        document.getElementById('editor-title').textContent = 'Editar Publicación';
+        document.getElementById('edit-id').value = n.id;
+        document.getElementById('edit-titulo').value = n.titulo;
+        document.getElementById('edit-categoria').value = n.categoria;
+        document.getElementById('edit-autor').value = n.autor;
+        document.getElementById('edit-fecha').value = String(n.fecha_publicacion).split('T')[0];
+        document.getElementById('edit-estado').value = n.estado;
+        document.getElementById('edit-destacada').checked = Boolean(Number(n.destacada));
+        document.getElementById('edit-imagen').value = n.imagen_principal;
+        document.getElementById('edit-resumen').value = n.resumen;
+        document.getElementById('edit-contenido').value = n.contenido;
+      }
+      card.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function confirmDeleteDialog() {
+      const dialog = document.getElementById('confirm-delete-dialog');
+      if (!dialog || typeof dialog.showModal !== 'function' || dialog.open) {
+        return Promise.resolve(false);
+      }
+      return new Promise((resolve) => {
+        dialog.returnValue = '';
+        dialog.addEventListener(
+          'close',
+          () => {
+            const confirmed = dialog.returnValue === 'confirm';
+            dialog.returnValue = '';
+            resolve(confirmed);
+          },
+          { once: true }
+        );
+        dialog.showModal();
+      });
+    }
+
+    async function removeNews(id) {
+      const confirmed = await confirmDeleteDialog();
+      if (!confirmed) return;
+      const res = await fetch(`${API_BASE}/noticias/${id}/delete`, {
+        method: 'POST',
+        headers: authHeaders(),
+        credentials: 'same-origin',
+      });
+      if (res.ok) {
+        showToast('Noticia eliminada correctamente.');
+        loadAdminNews();
+      } else {
+        showToast('Error al eliminar la noticia.', false);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('admin-news-tbody').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action][data-news-id]');
+        if (!btn) return;
+        const id = Number(btn.dataset.newsId);
+        if (!Number.isFinite(id)) return;
+        if (btn.dataset.action === 'edit') {
+          openEditor(id);
+        } else if (btn.dataset.action === 'delete') {
+          removeNews(id);
+        }
+      });
+
+      document.getElementById('admin-contacts-tbody').addEventListener('change', (e) => {
+        const select = e.target.closest('select[data-contact-id]');
+        if (!select) return;
+        const id = Number(select.dataset.contactId);
+        if (!Number.isFinite(id)) return;
+        changeContactStatus(id, select.value);
+      });
+      const ok = await checkSession();
+      if (ok) {
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('dashboard-screen').classList.remove('hidden');
+        loadAdminNews();
+      }
+
+      document.getElementById('login-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const alertBox = document.getElementById('login-alert');
+        alertBox.classList.add('hidden');
+
+        try {
+          const res = await fetch(`${API_BASE}/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+              usuario: document.getElementById('login-user').value.trim(),
+              password: document.getElementById('login-pass').value,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            alertBox.textContent = data.message || 'Credenciales inválidas.';
+            alertBox.classList.remove('hidden');
+            return;
+          }
+          sessionToken = data.token;
+          sessionStorage.setItem('nouma_token', sessionToken);
+          document.getElementById('admin-welcome').textContent = `${data.user.nombre} (${data.user.usuario})`;
+          document.getElementById('login-screen').classList.add('hidden');
+          document.getElementById('dashboard-screen').classList.remove('hidden');
+          loadAdminNews();
+        } catch (_) {
+          alertBox.textContent = 'No se pudo conectar con la API Python (/api). Verifique que Passenger esté activo.';
+          alertBox.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('logout-btn').addEventListener('click', async () => {
+        await fetch(`${API_BASE}/auth/logout`, { method: 'POST', headers: authHeaders(), credentials: 'same-origin' });
+        sessionToken = '';
+        sessionStorage.removeItem('nouma_token');
+        window.location.reload();
+      });
+
+      document.getElementById('btn-nueva-noticia').addEventListener('click', () => openEditor(null));
+      document.getElementById('btn-cancelar-editor').addEventListener('click', () => {
+        document.getElementById('editor-card').classList.add('hidden');
+      });
+
+      // Carga de imagen hacia /api/upload
+      document.getElementById('file-upload-input').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const statusSpan = document.getElementById('upload-status-text');
+        statusSpan.textContent = 'Subiendo...';
+
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            const res = await fetch(`${API_BASE}/upload`, {
+              method: 'POST',
+              headers: authHeaders(),
+              credentials: 'same-origin',
+              body: JSON.stringify({ filename: file.name, data_url: reader.result }),
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Error al subir imagen');
+            document.getElementById('edit-imagen').value = data.path;
+            showToast(`Imagen cargada: ${data.path}`);
+          } catch (err) {
+            showToast(err.message, false);
+          } finally {
+            statusSpan.textContent = 'Subir Imagen desde PC';
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Guardar noticia (Crear o Actualizar)
+      document.getElementById('news-editor-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('edit-id').value;
+        const payload = {
+          titulo: document.getElementById('edit-titulo').value.trim(),
+          categoria: document.getElementById('edit-categoria').value.trim(),
+          autor: document.getElementById('edit-autor').value.trim(),
+          fecha_publicacion: document.getElementById('edit-fecha').value,
+          estado: document.getElementById('edit-estado').value,
+          destacada: document.getElementById('edit-destacada').checked ? 1 : 0,
+          imagen_principal: document.getElementById('edit-imagen').value.trim(),
+          resumen: document.getElementById('edit-resumen').value.trim(),
+          contenido: document.getElementById('edit-contenido').value.trim(),
+        };
+
+        const url = editId ? `${API_BASE}/noticias/${editId}/update` : `${API_BASE}/noticias`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: authHeaders(),
+          credentials: 'same-origin',
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.message || 'Error al guardar la publicación.', false);
+          return;
+        }
+        document.getElementById('editor-card').classList.add('hidden');
+        showToast(editId ? 'Publicación actualizada con éxito.' : 'Nueva noticia publicada con éxito.');
+        loadAdminNews();
+      });
+
+      // Cambio de pestañas en consola
+      document.querySelectorAll('[data-dash-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-dash-tab');
+          document.querySelectorAll('[data-dash-tab]').forEach((b) => {
+            b.className =
+              b.getAttribute('data-dash-tab') === target
+                ? 'px-5 py-2.5 rounded-xl text-xs font-extrabold bg-white text-slate-900 shadow-sm'
+                : 'px-5 py-2.5 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900';
+          });
+          document.getElementById('tab-noticias').classList.toggle('hidden', target !== 'noticias');
+          document.getElementById('tab-contactos').classList.toggle('hidden', target !== 'contactos');
+          document.getElementById('tab-seguridad').classList.toggle('hidden', target !== 'seguridad');
+          document.getElementById('btn-nueva-noticia').classList.toggle('hidden', target !== 'noticias');
+          if (target === 'contactos') loadAdminContacts();
+        });
+      });
+
+      // Cambio de contraseña
+      document.getElementById('password-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const res = await fetch(`${API_BASE}/auth/password`, {
+          method: 'POST',
+          headers: authHeaders(),
+          credentials: 'same-origin',
+          body: JSON.stringify({
+            current_password: document.getElementById('pw-current').value,
+            new_password: document.getElementById('pw-new').value,
+          }),
+        });
+        const data = await res.json();
+        if (res.ok) {
+          e.target.reset();
+          showToast(data.message);
+        } else {
+          showToast(data.message || 'No se pudo cambiar la contraseña.', false);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+

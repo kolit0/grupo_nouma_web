@@ -1,0 +1,112 @@
+# ==============================================================================
+# Configuración Apache Segura para Grupo Nouma (HostingSSI / cPanel)
+# Respeta .well-known (AutoSSL), /media, /static, /Identiti, /roundcube y /api
+# ==============================================================================
+
+Options -Indexes
+AddDefaultCharset UTF-8
+DirectoryIndex index.html index.htm
+
+# Bloquear acceso a archivos sensibles (preservando .well-known para renovación SSL)
+<FilesMatch "(\.(env|sqlite|sqlite3|sql|log|bak|pyc)$|^\.git|^\.env|^\.secret_key)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Cabeceras modernas de seguridad HTTP
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Strict-Transport-Security "max-age=300; includeSubDomains"
+    Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+    Header always set Cross-Origin-Resource-Policy "same-origin"
+    Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' 'report-sample' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'; form-action 'self';"
+</IfModule>
+
+# Compresión GZIP para carga ultrarrápida
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# Caché inteligente de activos estáticos
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/avif "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
+
+# Compatibilidad retroactiva para enlaces antiguos de imágenes hacia assets/images/
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # ==============================================================================
+    # Unificación automática y resolución de fotos y archivos multimedia de Carnets
+    # ==============================================================================
+    # 1. Si la imagen se solicita en /media/... pero se guardó en /Identiti/media/...
+    RewriteCond %{REQUEST_URI} ^/media/(.+)
+    RewriteCond %{DOCUMENT_ROOT}/media/%1 !-f
+    RewriteCond %{DOCUMENT_ROOT}/Identiti/media/%1 -f
+    RewriteRule ^media/(.*)$ Identiti/media/$1 [L]
+
+    # 2. Si la imagen se solicita en /Identiti/media/... pero está en /media/...
+    RewriteCond %{REQUEST_URI} ^/Identiti/media/(.+)
+    RewriteCond %{DOCUMENT_ROOT}/Identiti/media/%1 !-f
+    RewriteCond %{DOCUMENT_ROOT}/media/%1 -f
+    RewriteRule ^Identiti/media/(.*)$ media/$1 [L]
+
+    # 3. Si un estático se solicita en /Identiti/static/... pero está en /static/...
+    RewriteCond %{REQUEST_URI} ^/Identiti/static/(.+)
+    RewriteCond %{DOCUMENT_ROOT}/Identiti/static/%1 !-f
+    RewriteCond %{DOCUMENT_ROOT}/static/%1 -f
+    RewriteRule ^Identiti/static/(.*)$ static/$1 [L]
+
+    # ==============================================================================
+    # Enrutamiento de Carnets y Credenciales Públicas (Acceso directo o escaneo QR)
+    # ==============================================================================
+    RewriteRule ^(detalles-del-empleado|detalles-empleado|carnet|credencial)(/.*)?$ Identiti/$1$2 [L,QSA]
+
+    # Logos antiguos
+    RewriteRule ^LogoGrupoNouma\.jpeg$ assets/images/brand/logo-grupo-nouma.jpeg [L,NC]
+    RewriteRule ^quimica.*NOUMA.*\.png$ assets/images/brand/logo-quimica-nouma.png [L,NC]
+    RewriteRule ^NOUMA-logo-web\.png$ assets/images/brand/logo-nouma-trading.png [L,NC]
+    RewriteRule ^Vencatalyst-logo\.png$ assets/images/brand/logo-vencatalyst.png [L,NC]
+    RewriteRule ^NOUMA.*transparente\.png$ assets/images/brand/logo-nouma-transparente.png [L,NC]
+
+    # Fotos corporativas antiguas
+    RewriteRule ^galponQuimica\.jpg$ assets/images/corporate/galpon-quimica.jpg [L,NC]
+    RewriteRule ^contenedor\.jpg$ assets/images/corporate/contenedor-logistica.jpg [L,NC]
+    RewriteRule ^produccion\.png$ assets/images/corporate/produccion-vencatalyst.png [L,NC]
+    RewriteRule ^contratar\.jpg$ assets/images/corporate/contratar-equipo.jpg [L,NC]
+    RewriteRule ^descarga\.jpg$ assets/images/corporate/descarga-operaciones.jpg [L,NC]
+    RewriteRule ^logistica1\.png$ assets/images/corporate/logistica-transporte.png [L,NC]
+
+    # Favicons y noticias antiguas
+    RewriteRule ^FavIcon/(.*)$ assets/images/favicons/$1 [L,NC]
+    RewriteRule ^imagenes/Auditores.*001\.jpg$ assets/images/news/auditores-iso-001.jpg [L,NC]
+    RewriteRule ^imagenes/Auditores.*002\.jpg$ assets/images/news/auditores-iso-002.jpg [L,NC]
+    RewriteRule ^imagenes/Manejo.*\.jpg$ assets/images/news/manejo-materiales-peligrosos.jpg [L,NC]
+    RewriteRule ^imagenes/BUQUE\.jpeg$ assets/images/news/buque-fletes-asia.jpeg [L,NC]
+    RewriteRule ^imagenes/ALIMENTOS\.jpeg$ assets/images/news/materias-primas-alimentos.jpeg [L,NC]
+    RewriteRule ^imagenes/aceite\.jpg$ assets/images/news/desarrollo-aceite-refrigerante.jpg [L,NC]
+    RewriteRule ^imagenes/(.*)$ assets/images/news/$1 [L,NC]
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “alt-php82” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-alt-php82 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit

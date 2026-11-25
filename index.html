@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grupo Nouma | Soluciones Químicas, Manufactura y Logística Integral en Venezuela</title>
+  <meta name="description" content="Grupo Nouma integra tres empresas líderes en Venezuela: Química Nouma, Nouma Trading & Logistics y Vencatalyst. Importación, manufactura especializada y distribución nacional de materias primas." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Redes Sociales -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Grupo Nouma | Holding Químico y Logístico Integral en Venezuela" />
+  <meta property="og:description" content="Tres empresas especializadas impulsando la cadena productiva venezolana: Química Nouma, Nouma Trading & Logistics y Vencatalyst." />
+  <meta property="og:image" content="https://gruponouma.com/assets/images/brand/logo-grupo-nouma.jpeg" />
+
+  <!-- Favicons Oficiales Organizados -->
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/favicons/favicon-16x16.png" />
+  <link rel="apple-touch-icon" href="./assets/images/favicons/apple-touch-icon.png" />
+  <link rel="shortcut icon" href="./assets/images/favicons/favicon.ico" />
+
+  <!-- Tipografía Corporativa Moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS Optimizado + Estilos Propios -->
+  <link rel="stylesheet" href="./assets/css/tailwind.min.css" />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+
+<body id="Inicio" class="antialiased selection:bg-sky-600 selection:text-white">
+  <a href="#main-content" class="visually-hidden focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-sky-600 focus:text-white focus:font-bold focus:shadow-lg">Saltar al contenido principal</a>
+
+  <!-- =====================================================================
+       TOP BAR INSTITUCIONAL (Estilo Corporativo SVL)
+       ===================================================================== -->
+  <div class="bg-[#07192f] text-slate-300 text-xs border-b border-slate-800 hidden lg:block">
+    <div class="max-w-7xl mx-auto px-6 h-10 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <span class="inline-flex items-center gap-1.5">
+          <svg aria-hidden="true" class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+          <span>Urb. Industrial La Quizanda, Valencia - Edo. Carabobo</span>
+        </span>
+        <span class="text-slate-600">|</span>
+        <a href="tel:+582418336097" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+          <svg aria-hidden="true" class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+          </svg>
+          <span>+58-241-833-6097 / 833-6112</span>
+        </a>
+        <span class="text-slate-600">|</span>
+        <a href="mailto:info@gruponouma.com" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+          <svg aria-hidden="true" class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+          <span>info@gruponouma.com</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-5">
+        <span class="text-slate-400 font-medium">RIF: J-41304784-5</span>
+        <a href="https://webmail.gruponouma.com/" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 text-sky-300 hover:text-white font-semibold transition-colors">
+          <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"></path>
+          </svg>
+          <span>Webmail Corporativo</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       HEADER PRINCIPAL STICKY
+       ===================================================================== -->
+  <header id="main-navbar" class="nav-glass sticky top-0 z-50 border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      <a href="./index.html" class="flex items-center gap-3 shrink-0" aria-label="Inicio Grupo Nouma">
+        <picture>
+          <source type="image/avif" srcset="./assets/images/brand/logo-grupo-nouma.avif" />
+          <source type="image/webp" srcset="./assets/images/brand/logo-grupo-nouma.webp" />
+          <img src="./assets/images/brand/logo-grupo-nouma.jpeg" alt="Grupo Nouma" width="1284" height="702" class="h-14 w-auto object-contain rounded" />
+        </picture>
+      </a>
+
+      <!-- Menú Escritorio con Cajas Fluidas y Pill Deslizante (Estilo Framer Motion) -->
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-1.5 text-sm font-semibold text-slate-700 relative p-1 rounded-2xl bg-slate-100/60 border border-slate-200/50" aria-label="Menú principal">
+        <span id="nav-floating-pill"></span>
+        <a href="#Inicio" class="nav-link-box">Inicio</a>
+        <a href="#Empresas" class="nav-link-box">Nuestras Empresas</a>
+        <a href="#Valores" class="nav-link-box">Valores</a>
+        <a href="#Soluciones" class="nav-link-box">Soluciones</a>
+        <a href="./News.html" class="nav-link-box">Sala de Prensa</a>
+        <a href="#TrabajaNosotros" class="nav-link-box">Trabaja con Nosotros</a>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="#Contactanos"
+           class="btn-contact-gradient group inline-flex items-center gap-2.5 px-6 py-2.5 rounded-xl text-white text-sm font-bold">
+          <span>Contáctanos</span>
+          <svg aria-hidden="true" class="btn-arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Botón Móvil -->
+      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu-drawer" aria-label="Abrir menú"
+              class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-slate-700 hover:bg-slate-100">
+        <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Cajón de Navegación Móvil -->
+    <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-slate-200 px-6 py-5 space-y-2 shadow-xl">
+      <a href="#Inicio" class="block py-2.5 px-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-sky-50 hover:text-sky-700 transition-colors">Inicio</a>
+      <a href="#Empresas" class="block py-2.5 px-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-sky-50 hover:text-sky-700 transition-colors">Nuestras Empresas</a>
+      <a href="#Valores" class="block py-2.5 px-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-sky-50 hover:text-sky-700 transition-colors">Valores Corporativos</a>
+      <a href="#Soluciones" class="block py-2.5 px-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-sky-50 hover:text-sky-700 transition-colors">Soluciones Integrales</a>
+      <a href="./News.html" class="block py-2.5 px-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-sky-50 hover:text-sky-700 transition-colors">Sala de Prensa y Noticias</a>
+      <a href="#TrabajaNosotros" class="block py-2.5 px-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-sky-50 hover:text-sky-700 transition-colors">Trabaja con Nosotros</a>
+      <div class="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
+        <a href="#Contactanos" class="btn-contact-gradient w-full text-center py-3 rounded-xl text-white font-bold text-sm">
+          Solicitar Cotización
+        </a>
+        <a href="https://webmail.gruponouma.com/" target="_blank" rel="noopener noreferrer"
+           class="w-full text-center py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs">
+          Acceso Webmail Corporativo
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HERO CORPORATIVO (Inspirado en la Propuesta Integral de Grupo S.V.L.)
+       ===================================================================== -->
+  <main id="main-content" tabindex="-1">
+  <section class="hero-industrial-bg relative overflow-hidden text-white">
+    <picture>
+      <source type="image/avif" srcset="./assets/images/corporate/contenedor-logistica.avif" />
+      <source type="image/webp" srcset="./assets/images/corporate/contenedor-logistica.webp" />
+      <img src="./assets/images/corporate/contenedor-logistica.jpg" alt="" width="1600" height="1066" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
+    </picture>
+    <div class="hero-bg-overlay absolute inset-0 pointer-events-none"></div>
+    <div class="pattern-grid absolute inset-0 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-6 py-20 lg:py-28 relative z-10">
+      <div class="max-w-3xl">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] mb-6">
+          Tres Empresas, Un Solo Objetivo:
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-emerald-300">
+            Impulsar tu Cadena Productiva
+          </span>
+        </h1>
+
+        <p class="text-lg sm:text-xl text-slate-200 leading-relaxed mb-9 max-w-2xl">
+          Integramos la importación y exportación global, la fabricación de especialidades químicas y la distribución nacional oportuna para abastecer con excelencia al sector industrial venezolano.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#Empresas"
+             class="inline-flex items-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:from-sky-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-950/40 transition-all">
+            <span>Conocer Nuestras Empresas</span>
+            <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </a>
+          <a href="#Contactanos"
+             class="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/25 text-white font-bold text-sm transition-all">
+            <span>Solicitar Atención Comercial</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Indicadores Ejecutivos -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-16 pt-10 border-t border-white/15">
+        <div>
+          <p class="text-3xl sm:text-4xl font-extrabold text-white">3</p>
+          <p class="text-xs sm:text-sm text-sky-200/90 mt-1 font-medium">Unidades Empresariales Integradas</p>
+        </div>
+        <div>
+          <p class="text-3xl sm:text-4xl font-extrabold text-emerald-300">Manufactura</p>
+          <p class="text-xs sm:text-sm text-sky-200/90 mt-1 font-medium">Especialidades Químicas Vencatalyst</p>
+        </div>
+        <div>
+          <p class="text-3xl sm:text-4xl font-extrabold text-white">Nacional</p>
+          <p class="text-xs sm:text-sm text-sky-200/90 mt-1 font-medium">Almacenamiento y Despacho Oportuno</p>
+        </div>
+        <div>
+          <p class="text-3xl sm:text-4xl font-extrabold text-sky-300">ISO 9001</p>
+          <p class="text-xs sm:text-sm text-sky-200/90 mt-1 font-medium">Enfoque en Gestión de Calidad y Seguridad</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       NUESTRAS TRES EMPRESAS ("Tres Empresas, Un Solo Propósito")
+       ===================================================================== -->
+  <section id="Empresas" tabindex="-1" class="py-20 lg:py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center max-w-3xl mx-auto mb-10" data-reveal>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
+          Estructura Corporativa
+        </h2>
+        <p class="mt-4 text-slate-600 text-base sm:text-lg leading-relaxed">
+          Cada Filial de <strong>Grupo Nouma</strong> opera con especialización técnica propia, articulando abastecimiento internacional, manufactura química y distribución segura en todo el país.
+        </p>
+      </div>
+
+      <!-- Selector de Empresa (Tabs con Pill Activo Flotante Estilo Framer Motion) -->
+      <div class="flex items-center justify-center mb-8 px-2" data-reveal>
+        <div id="company-carousel-tabs" role="tablist" aria-label="Empresas de Grupo Nouma" class="inline-flex p-1.5 rounded-2xl bg-white/90 backdrop-blur-md border border-slate-200/90 shadow-sm relative gap-1 max-w-full overflow-x-auto">
+          <span id="company-tabs-pill" class="absolute h-[calc(100%-12px)] top-1.5 rounded-xl bg-slate-900 pointer-events-none shadow-md"></span>
+          <button type="button" id="company-tab-0" role="tab" aria-selected="true" aria-controls="company-slide-0" tabindex="0" data-company-slide="0" class="company-tab-btn relative z-10 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors text-white whitespace-nowrap">
+            Química Nouma
+          </button>
+          <button type="button" id="company-tab-1" role="tab" aria-selected="false" aria-controls="company-slide-1" tabindex="-1" data-company-slide="1" class="company-tab-btn relative z-10 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors text-slate-600 hover:text-slate-900 whitespace-nowrap">
+            Nouma Trading &amp; Logistics
+          </button>
+          <button type="button" id="company-tab-2" role="tab" aria-selected="false" aria-controls="company-slide-2" tabindex="-1" data-company-slide="2" class="company-tab-btn relative z-10 px-4 sm:px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors text-slate-600 hover:text-slate-900 whitespace-nowrap">
+            Vencatalyst
+          </button>
+        </div>
+      </div>
+
+      <!-- Contenedor del Carrusel Showcase -->
+      <div class="relative max-w-6xl mx-auto" data-reveal>
+        <!-- Barra de Progreso de Auto-Play + Control de Pausa -->
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-full bg-slate-200/80 h-1.5 rounded-full overflow-hidden">
+            <div id="company-carousel-progress" class="bg-gradient-to-r from-sky-500 to-emerald-500 h-full w-full rounded-full origin-left"></div>
+          </div>
+          <button type="button" id="company-carousel-pause-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 text-xs font-semibold shadow-sm shrink-0">Pausar rotación</button>
+        </div>
+
+        <!-- Viewport del Showcase Dimensional -->
+        <div id="company-carousel-viewport" class="company-showcase-viewport">
+          <div id="company-carousel-stage" class="company-showcase-stage">
+
+            <!-- SLIDE 1: QUÍMICA NOUMA -->
+            <div id="company-slide-0" role="tabpanel" aria-labelledby="company-tab-0" class="company-showcase-slide p-1 sm:p-2 is-active" data-slide-index="0">
+              <article class="bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-900/5 overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0">
+                <!-- Imagen Limpia Sin Badges ni Indicadores -->
+                <div class="lg:col-span-5 relative h-64 sm:h-80 lg:h-auto min-h-[380px] overflow-hidden bg-slate-900 group">
+                  <picture>
+                    <source type="image/avif" srcset="./assets/images/corporate/galpon-quimica.avif" />
+                    <source type="image/webp" srcset="./assets/images/corporate/galpon-quimica.webp" />
+                    <img src="./assets/images/corporate/galpon-quimica.jpg" alt="Centro de Almacenamiento Química Nouma" width="1600" height="1200" loading="lazy"
+                         class="slide-image w-full h-full object-cover transition-transform duration-700 ease-out" />
+                  </picture>
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none"></div>
+                </div>
+
+                <!-- Info con Logo Ampliado -->
+                <div class="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
+                  <div>
+                    <div class="h-20 sm:h-24 flex items-center mb-5">
+                      <picture>
+                        <source type="image/avif" srcset="./assets/images/brand/logo-quimica-nouma.avif" />
+                        <source type="image/webp" srcset="./assets/images/brand/logo-quimica-nouma.webp" />
+                        <img src="./assets/images/brand/logo-quimica-nouma.png" alt="Logo Química Nouma" width="2614" height="659" loading="lazy" class="max-h-16 sm:max-h-20 w-auto object-contain" />
+                      </picture>
+                    </div>
+
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">
+                      Química Nouma
+                    </h3>
+
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                      Dedicados a la importación, almacenamiento seguro y distribución de materias primas certificadas para diversos sectores productivos: <strong>Alimentos, Pinturas, Cosméticos, Limpieza e Industrial</strong> a nivel nacional.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 pt-4 border-t border-slate-100">
+                      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                        <svg aria-hidden="true" class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        <span>Almacenamiento Certificado</span>
+                      </div>
+                      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                        <svg aria-hidden="true" class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        <span>Despacho Oportuno Nacional</span>
+                      </div>
+                      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                        <svg aria-hidden="true" class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        <span>Materias Primas Grado Alimenticio</span>
+                      </div>
+                      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                        <svg aria-hidden="true" class="w-4 h-4 text-emerald-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        <span>Atención Técnica Directa</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-slate-100">
+                    <a href="https://www.quimicanouma.com" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-sky-600 text-white font-bold text-sm shadow-md transition-all group">
+                      <span>Visitar Química Nouma</span>
+                      <svg aria-hidden="true" class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                      </svg>
+                    </a>
+
+                    <div class="flex items-center gap-2 justify-end">
+                      <button type="button" aria-label="Empresa anterior" class="carousel-nav-btn prev-btn p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-sky-600 transition-colors">
+                        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                      </button>
+                      <button type="button" aria-label="Siguiente empresa" class="carousel-nav-btn next-btn p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-sky-600 transition-colors">
+                        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- SLIDE 2: NOUMA TRADING & LOGISTICS -->
+            <div id="company-slide-1" role="tabpanel" aria-labelledby="company-tab-1" class="company-showcase-slide p-1 sm:p-2" data-slide-index="1">
+              <article class="bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-900/5 overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0">
+                <!-- Imagen Limpia Sin Badges ni Indicadores -->
+                <div class="lg:col-span-5 relative h-64 sm:h-80 lg:h-auto min-h-[380px] overflow-hidden bg-slate-900 group">
+                  <picture>
+                    <source type="image/avif" srcset="./assets/images/corporate/contenedor-logistica.avif" />
+                    <source type="image/webp" srcset="./assets/images/corporate/contenedor-logistica.webp" />
+                    <img src="./assets/images/corporate/contenedor-logistica.jpg" alt="Operaciones Marítimas Nouma Trading & Logistics" width="1600" height="1066" fetchpriority="low" loading="lazy"
+                         class="slide-image w-full h-full object-cover transition-transform duration-700 ease-out" />
+                  </picture>
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none"></div>
+                </div>
+
+                <!-- Info con Logo Ampliado -->
+                <div class="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
+                  <div>
+                    <div class="h-20 sm:h-24 flex items-center mb-5">
+                      <picture>
+                        <source type="image/avif" srcset="./assets/images/brand/logo-nouma-trading.avif" />
+                        <source type="image/webp" srcset="./assets/images/brand/logo-nouma-trading.webp" />
+                        <img src="./assets/images/brand/logo-nouma-trading.png" alt="Logo Nouma Trading & Logistics" width="300" height="78" fetchpriority="low" loading="lazy" class="max-h-16 sm:max-h-20 w-auto object-contain" />
+                      </picture>
+                    </div>
+
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">
+                      Nouma Trading &amp; Logistics
+                    </h3>
+
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                      Prestamos servicios integrales de <strong>importación, exportación, procura internacional y logística multimodal</strong> de materias primas e insumos estratégicos para los distintos sectores industriales del país.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 pt-4 border-t border-slate-100">
+                      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                        <svg aria-hidden="true" class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        <span>Procura Internacional y Alianzas</span>
+                      </div>
+                      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                        <svg aria-hidden="true" class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        <span>Agenciamiento Aduanal Especializado</span>
+                      </div>
+                      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                        <svg aria-hidden="true" class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        <span>Transporte Multimodal de Carga</span>
+                      </div>
+                      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                        <svg aria-hidden="true" class="w-4 h-4 text-sky-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        <span>Seguimiento y Trazabilidad de Envíos</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-slate-100">
+                    <a href="https://noumatrading.com.ve" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-sky-600 text-white font-bold text-sm shadow-md transition-all group">
+                      <span>Visitar Nouma Trading &amp; Logistics</span>
+                      <svg aria-hidden="true" class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                      </svg>
+                    </a>
+
+                    <div class="flex items-center gap-2 justify-end">
+                      <button type="button" aria-label="Empresa anterior" class="carousel-nav-btn prev-btn p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-sky-600 transition-colors">
+                        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                      </button>
+                      <button type="button" aria-label="Siguiente empresa" class="carousel-nav-btn next-btn p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-sky-600 transition-colors">
+                        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- SLIDE 3: VENCATALYST -->
+            <div id="company-slide-2" role="tabpanel" aria-labelledby="company-tab-2" class="company-showcase-slide p-1 sm:p-2" data-slide-index="2">
+              <article class="bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-900/5 overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0">
+                <!-- Imagen Limpia Sin Badges ni Indicadores -->
+                <div class="lg:col-span-5 relative h-64 sm:h-80 lg:h-auto min-h-[380px] overflow-hidden bg-slate-900 group">
+                  <picture>
+                    <source type="image/avif" srcset="./assets/images/corporate/produccion-vencatalyst.avif" />
+                    <source type="image/webp" srcset="./assets/images/corporate/produccion-vencatalyst.webp" />
+                    <img src="./assets/images/corporate/produccion-vencatalyst.png" alt="Planta de Manufactura Vencatalyst" width="808" height="768" fetchpriority="low" loading="lazy"
+                         class="slide-image w-full h-full object-cover transition-transform duration-700 ease-out" />
+                  </picture>
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none"></div>
+                </div>
+
+                <!-- Info con Logo Ampliado -->
+                <div class="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
+                  <div>
+                    <div class="h-20 sm:h-24 flex items-center mb-5">
+                      <picture>
+                        <source type="image/avif" srcset="./assets/images/brand/logo-vencatalyst.avif" />
+                        <source type="image/webp" srcset="./assets/images/brand/logo-vencatalyst.webp" />
+                        <img src="./assets/images/brand/logo-vencatalyst.png" alt="Logo Vencatalyst" width="1024" height="229" fetchpriority="low" loading="lazy" class="max-h-16 sm:max-h-20 w-auto object-contain" />
+                      </picture>
+                    </div>
+
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">
+                      Vencatalyst
+                    </h3>
+
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                      Empresa consolidada en el mercado nacional, fabricante de productos químicos especializados para alimentos, pulpa y papel, pinturas, textil, cuero, plásticos, petroquímica, petróleo, azucarero y tratamiento de aguas.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8 pt-4 border-t border-slate-100">
+                      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                        <svg aria-hidden="true" class="w-4 h-4 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        <span>Formulación y Síntesis Industrial</span>
+                      </div>
+                      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                        <svg aria-hidden="true" class="w-4 h-4 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        <span>Laboratorio de Control de Calidad</span>
+                      </div>
+                      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                        <svg aria-hidden="true" class="w-4 h-4 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        <span>Especialidades para 10+ Industrias</span>
+                      </div>
+                      <div class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-700">
+                        <svg aria-hidden="true" class="w-4 h-4 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                        <span>Desarrollo Continuo de Soluciones</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-slate-100">
+                    <a href="https://vencatalyst.com.ve" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-sky-600 text-white font-bold text-sm shadow-md transition-all group">
+                      <span>Visitar Vencatalyst</span>
+                      <svg aria-hidden="true" class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                      </svg>
+                    </a>
+
+                    <div class="flex items-center gap-2 justify-end">
+                      <button type="button" aria-label="Empresa anterior" class="carousel-nav-btn prev-btn p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-sky-600 transition-colors">
+                        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                      </button>
+                      <button type="button" aria-label="Siguiente empresa" class="carousel-nav-btn next-btn p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-sky-600 transition-colors">
+                        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Indicadores Inferiores (Puntos de Navegación) -->
+        <div class="flex items-center justify-center gap-2.5 mt-6">
+          <button type="button" data-dot-slide="0" aria-label="Ir a Química Nouma" class="company-dot-btn h-2.5 w-8 rounded-full bg-sky-600 transition-all duration-300"></button>
+          <button type="button" data-dot-slide="1" aria-label="Ir a Nouma Trading & Logistics" class="company-dot-btn h-2.5 w-2.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all duration-300"></button>
+          <button type="button" data-dot-slide="2" aria-label="Ir a Vencatalyst" class="company-dot-btn h-2.5 w-2.5 rounded-full bg-slate-300 hover:bg-slate-400 transition-all duration-300"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VALORES Y FILOSOFÍA CORPORATIVA: MISIÓN, VISIÓN Y PILARES
+       (Preserva anclas #Valores, #ElGrupo, #Mision y #Vision para compatibilidad total)
+       ===================================================================== -->
+  <section id="Valores" tabindex="-1" class="py-20 lg:py-24 bg-white border-y border-slate-200/80 relative">
+    <div id="ElGrupo" class="absolute -top-20"></div>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5" data-reveal>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-5 leading-tight">
+            Comprometidos con la Continuidad y el Crecimiento
+          </h2>
+          <p class="text-slate-600 leading-relaxed mb-6">
+            Desde nuestro centro operativo en la Zona Industrial La Quizanda en Valencia, Estado Carabobo, respaldamos la productividad venezolana combinando capital humano calificado, infraestructura segura y alianzas globales de suministro.
+          </p>
+          <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-md">
+            <picture>
+              <source type="image/avif" srcset="./assets/images/corporate/descarga-operaciones.avif" />
+              <source type="image/webp" srcset="./assets/images/corporate/descarga-operaciones.webp" />
+              <img src="./assets/images/corporate/descarga-operaciones.jpg" alt="Operaciones Logísticas Grupo Nouma" width="1600" height="1066" loading="lazy" class="w-full h-64 object-cover" />
+            </picture>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6" data-reveal>
+          <!-- Misión -->
+          <div id="Mision" class="p-7 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-sky-300 transition-colors">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-slate-900 mb-2">Nuestra Misión</h3>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                  Somos una corporación dedicada a la importación y exportación, fabricación, venta y distribución de materias primas, logrando la satisfacción de nuestros clientes ofreciéndoles productos de calidad a precios competitivos y despacho oportuno en todo el territorio nacional, apoyados en personal calificado y tecnología innovadora bajo un ambiente seguro, aportando bienestar a trabajadores, accionistas y a la comunidad.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visión -->
+          <div id="Vision" class="p-7 sm:p-8 rounded-2xl bg-slate-50 border border-slate-200/90 hover:border-emerald-300 transition-colors">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-slate-900 mb-2">Nuestra Visión</h3>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                  Ser líderes a nivel nacional en la importación, exportación, desarrollo y distribución de materias primas e insumos químicos especializados, garantizando a nuestros clientes del sector industrial un excelente servicio y suministro constante que aseguren su producción y crecimiento sostenible a través de la innovación, el mejoramiento continuo y la apertura de nuevos mercados.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Valores Clave -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+            <div class="p-4 rounded-xl bg-[#07192f] text-white text-center">
+              <p class="text-xs font-bold text-sky-300 uppercase">Calidad</p>
+              <p class="text-xs text-slate-300 mt-1">Insumos certificados</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#07192f] text-white text-center">
+              <p class="text-xs font-bold text-emerald-300 uppercase">Seguridad</p>
+              <p class="text-xs text-slate-300 mt-1">Manejo responsable</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#07192f] text-white text-center">
+              <p class="text-xs font-bold text-sky-300 uppercase">Cumplimiento</p>
+              <p class="text-xs text-slate-300 mt-1">Despacho oportuno</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SOLUCIONES Y ESLABONES OPERATIVOS (Estilo Operador Integral SVL)
+       ===================================================================== -->
+  <section id="Soluciones" tabindex="-1" class="py-20 lg:py-24 bg-[#07192f] text-white relative overflow-hidden">
+    <div class="pattern-grid absolute inset-0 pointer-events-none opacity-60"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6" data-reveal>
+        <div class="max-w-2xl">
+          <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 leading-tight">
+            Cobertura Integral en Toda la Cadena de Suministro
+          </h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-7 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-sky-500/50 transition-all" data-reveal>
+          <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-5">
+            <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2.5">Flete Internacional</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Gestión de compra internacional, coordinación de contenedores y rutas marítimas desde Asia, América y Europa hacia puertos venezolanos.
+          </p>
+        </div>
+
+        <div class="p-7 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 transition-all" data-reveal>
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5">
+            <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2.5">Manufactura Química</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Desarrollo y producción nacional de especialidades químicas de alto desempeño adaptadas a procesos industriales exigentes.
+          </p>
+        </div>
+
+        <div class="p-7 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-sky-500/50 transition-all" data-reveal>
+          <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-5">
+            <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2.5">Almacenamiento Controlado</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Infraestructura acondicionada en Valencia con personal certificado en manejo seguro de sustancias controladas y normas ISO 9001.
+          </p>
+        </div>
+
+        <div class="p-7 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 transition-all" data-reveal>
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5">
+            <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-2.5">Distribución Nacional</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Coordinación de despacho terrestre confiable y oportuno hacia centros de manufactura en todo el territorio venezolano.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN DINÁMICA DE NOTICIAS (Conectada a Base de Datos vía API Python)
+       ===================================================================== -->
+  <section id="Noticias" class="py-20 lg:py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4" data-reveal>
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
+            Noticias, Novedades y Formación
+          </h2>
+        </div>
+        <a href="./News.html"
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-sky-600 text-slate-800 hover:text-sky-700 text-sm font-bold shadow-sm transition-all w-fit">
+          <span>Explorar Sala de Prensa</span>
+          <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Contenedor Poblado Dinámicamente desde la Base de Datos -->
+      <div id="home-news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="col-span-full py-12 text-center text-slate-400 text-sm">
+          Cargando publicaciones recientes...
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CONTACTO COMERCIAL Y TRABAJA CON NOSOTROS (Procesado por Python API)
+       ===================================================================== -->
+  <section id="Contactanos" class="py-20 lg:py-24 bg-white border-t border-slate-200/80">
+    <div id="TrabajaNosotros" tabindex="-1" class="-mt-20 pt-20"></div>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+        <!-- Información Directa de Sede -->
+        <div class="lg:col-span-5 space-y-8" data-reveal>
+          <div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 mb-4">
+              Conecta con Grupo Nouma
+            </h2>
+            <p class="text-slate-600 leading-relaxed">
+              ¿Requieres cotizar materias primas, coordinar operaciones de comercio exterior o postularte a nuestra bolsa de empleo? Selecciona el canal adecuado y nuestro equipo te atenderá directamente.
+            </p>
+          </div>
+
+          <div class="space-y-5 bg-slate-50 p-7 rounded-3xl border border-slate-200/90">
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Sede Principal y Centro Logístico</h3>
+                <p class="text-sm text-slate-600 mt-1">
+                  Calle 93, Urb. Industrial La Quizanda, Local 67 - 200.<br />
+                  Valencia, Estado Carabobo, Venezuela.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Teléfonos Corporativos</h3>
+                <p class="text-sm text-slate-600 mt-1">
+                  <a href="tel:+582418336097" class="hover:text-sky-700">+58-241-833-6097</a> /
+                  <a href="tel:+582418336112" class="hover:text-sky-700">+58-241-833-6112</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+                <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Correo Electrónico Oficial</h3>
+                <p class="text-sm text-slate-600 mt-1">
+                  <a href="mailto:info@gruponouma.com" class="hover:text-sky-700 font-medium">info@gruponouma.com</a>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjeta Talento -->
+          <div class="relative rounded-3xl overflow-hidden text-white p-7 bg-slate-900">
+            <picture>
+              <source type="image/avif" srcset="./assets/images/corporate/contratar-equipo.avif" />
+              <source type="image/webp" srcset="./assets/images/corporate/contratar-equipo.webp" />
+              <img src="./assets/images/corporate/contratar-equipo.jpg" alt="Talento Grupo Nouma" width="1920" height="720" loading="lazy"
+                   class="absolute inset-0 w-full h-full object-cover opacity-25" />
+            </picture>
+            <div class="relative z-10">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">Capital Humano</span>
+              <h3 class="text-xl font-extrabold mt-1 mb-2">¿Buscas crecer profesionalmente?</h3>
+              <p class="text-sm text-slate-200 leading-relaxed">
+                Selecciona la pestaña <strong>"Trabaja con Nosotros"</strong> en el formulario adjunto para postularte en las áreas de Logística, Ventas, Finanzas, Operaciones o RRHH.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario Interactivo Conectado al Backend Python -->
+        <div class="lg:col-span-7 bg-slate-50 rounded-3xl border border-slate-200/90 p-7 sm:p-10 shadow-sm" data-reveal>
+          <!-- Selector Comercial / Talento -->
+          <div role="tablist" aria-label="Tipo de solicitud" class="flex p-1.5 rounded-2xl bg-slate-200/75 mb-7">
+            <button type="button" role="tab" aria-selected="true" tabindex="0" data-contact-tab="comercial"
+                    class="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold bg-sky-600 text-white shadow-sm transition-all">
+              Atención Comercial
+            </button>
+            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-contact-tab="talento"
+                    class="flex-1 py-2.5 px-4 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+              Trabaja con Nosotros
+            </button>
+          </div>
+
+          <h3 id="contact_form_heading" class="text-2xl font-extrabold text-slate-900 mb-1.5">
+            Solicitar Cotización o Asesoría
+          </h3>
+          <p id="contact_form_subtitle" class="text-sm text-slate-600 mb-6">
+            Nuestro equipo técnico y logístico responderá tu requerimiento con atención personalizada.
+          </p>
+
+          <div id="contact-feedback" class="hidden" role="alert"></div>
+
+          <form id="nouma-contact-form" aria-labelledby="contact_form_heading" class="space-y-5" novalidate>
+            <input type="hidden" id="contact_tipo" name="tipo" value="comercial" />
+            <!-- Honeypot oculto contra bots -->
+            <div class="hidden" aria-hidden="true">
+              <label for="contact_website_hp">No llenar este campo</label>
+              <input type="text" id="contact_website_hp" name="website_url" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="contact_nombre" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  Nombre y Apellido *
+                </label>
+                <input type="text" id="contact_nombre" name="nombre" autocomplete="name" required maxlength="180" aria-describedby="error-contact_nombre" placeholder="Ej. Carlos Mendoza"
+                       class="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+                <p id="error-contact_nombre" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
+              </div>
+
+              <div id="empresa_field_wrapper">
+                <label for="contact_empresa" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  Empresa / Organización
+                </label>
+                <input type="text" id="contact_empresa" name="empresa" autocomplete="organization" maxlength="180" placeholder="Ej. Industrias Valencia C.A."
+                       class="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="contact_email" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  Correo Electrónico *
+                </label>
+                <input type="email" id="contact_email" name="email" autocomplete="email" inputmode="email" spellcheck="false" autocorrect="off" autocapitalize="none" required maxlength="180" aria-describedby="error-contact_email" placeholder="nombre@empresa.com"
+                       class="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+                <p id="error-contact_email" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
+              </div>
+
+              <div>
+                <label for="contact_telefono" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  Teléfono de Contacto *
+                </label>
+                <input type="tel" id="contact_telefono" name="telefono" autocomplete="tel" inputmode="tel" required maxlength="60" aria-describedby="error-contact_telefono" placeholder="+58 412-0000000"
+                       class="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+                <p id="error-contact_telefono" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
+              </div>
+            </div>
+
+            <div>
+              <label for="contact_area" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                Unidad o Área de Interés *
+              </label>
+              <select id="contact_area" name="area_interes"
+                      class="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">
+                <option value="Química Nouma - Cotización de Materias Primas">Química Nouma - Cotización de Materias Primas</option>
+                <option value="Nouma Trading & Logistics - Importación / Exportación">Nouma Trading &amp; Logistics - Importación / Exportación</option>
+                <option value="Vencatalyst - Especialidades Químicas Industriales">Vencatalyst - Especialidades Químicas Industriales</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="contact_mensaje" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                Detalle de su Solicitud o Perfil *
+              </label>
+              <textarea id="contact_mensaje" name="mensaje" rows="4" required maxlength="3000" aria-describedby="error-contact_mensaje"
+                        placeholder="Indíquenos las materias primas, servicio logístico requerido o resumen de experiencia profesional..."
+                        class="w-full rounded-xl bg-white border border-slate-300 px-4 py-3 text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"></textarea>
+              <p id="error-contact_mensaje" class="hidden text-xs text-rose-600 mt-1 font-medium"></p>
+            </div>
+
+            <button id="contact-submit-btn" type="submit"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm shadow-md transition-all disabled:opacity-60">
+              <span>Enviar Solicitud</span>
+              <svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER INSTITUCIONAL
+       ===================================================================== -->
+  <footer class="bg-[#07192f] text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-4">
+          <a href="./index.html" class="inline-block bg-white p-2.5 rounded-xl mb-5">
+            <picture>
+              <source type="image/avif" srcset="./assets/images/brand/logo-grupo-nouma.avif" />
+              <source type="image/webp" srcset="./assets/images/brand/logo-grupo-nouma.webp" />
+              <img src="./assets/images/brand/logo-grupo-nouma.jpeg" alt="Grupo Nouma" width="1284" height="702" loading="lazy" class="h-14 w-auto object-contain" />
+            </picture>
+          </a>
+          <p class="text-sm text-slate-400 leading-relaxed mb-4">
+            Soluciones integrales en importación, exportación, manufactura especializada y distribución nacional de materias primas para la industria venezolana.
+          </p>
+          <p class="text-xs font-semibold text-slate-400">RIF: J-41304784-5</p>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-widest text-white mb-4">Empresas del Grupo</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="https://www.quimicanouma.com" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">Química Nouma</a></li>
+            <li><a href="https://noumatrading.com.ve" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">Nouma Trading &amp; Logistics</a></li>
+            <li><a href="https://vencatalyst.com.ve" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">Vencatalyst</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-widest text-white mb-4">Navegación</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#Empresas" class="hover:text-sky-400 transition-colors">Nuestras Empresas</a></li>
+            <li><a href="#Valores" class="hover:text-sky-400 transition-colors">Valores, Misión y Visión</a></li>
+            <li><a href="#Soluciones" class="hover:text-sky-400 transition-colors">Soluciones</a></li>
+            <li><a href="./News.html" class="hover:text-sky-400 transition-colors">Sala de Prensa</a></li>
+            <li><a href="#TrabajaNosotros" class="hover:text-sky-400 transition-colors">Talento Humano</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-widest text-white mb-4">Accesos Corporativos</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li>
+              <a href="https://webmail.gruponouma.com/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">
+                Webmail Corporativo
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/quimicanouma/?hl=es" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">
+                Instagram (@quimicanouma)
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/NoumaLogistics" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">
+                X / Twitter (@NoumaLogistics)
+              </a>
+            </li>
+            <li>
+              <a href="./panel-noticias.html" class="text-slate-400 hover:text-emerald-400 transition-colors text-xs">
+                Administración de Prensa
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800/90 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <p>&copy; 2026 Grupo Nouma / Química Nouma C.A. (J-41304784-5). Todos los derechos reservados.</p>
+        <div class="flex items-center gap-2">
+          <p>Valencia, Estado Carabobo, Venezuela.</p>
+          <!-- Acceso discreto para administración de carnets (Identiti) -->
+          <a href="./Identiti/login/" class="opacity-20 hover:opacity-100 focus-visible:opacity-100 transition-opacity min-w-6 min-h-6 p-1.5 text-slate-500 hover:text-sky-400 inline-flex items-center justify-center" title="Acceso Administrativo Carnets" aria-label="Portal Identiti">
+            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="./assets/js/main.js"></script>
+</body>
+</html>

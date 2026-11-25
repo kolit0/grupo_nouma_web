@@ -1,0 +1,13 @@
+# Seguridad para Sistema Identiti Django en cPanel
+Options -Indexes
+
+<FilesMatch "(\.(sqlite3|db|env|py|pyc|log)$|^\.git|^\.env)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+

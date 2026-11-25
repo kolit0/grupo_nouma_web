@@ -1,0 +1,13 @@
+# Identiti - Subdominio Carnets Grupo Nouma (Django / CloudLinux Passenger)
+Options -Indexes
+
+# Proteger archivos sensibles de acceso directo HTTP
+<FilesMatch "(\.(py|pyc|env|sqlite3|db|xlsx|sh|log)$|^\.env)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

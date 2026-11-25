@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Credencial: {{ empleado.nombre_completo }} | Grupo Nouma{% endblock %}
+
+{% block body_class %}bg-[#f1f5f9] text-slate-800{% endblock %}
+
+{% block content %}
+<div class="min-h-screen py-6 sm:py-10 px-4 flex flex-col items-center justify-center">
+
+  <div class="w-full max-w-md">
+
+    <!-- ===================================================================
+         TARJETA LIMPIA Y SENCILLA DE CARNET CORPORATIVO (FONDO BLANCO / CLARO)
+         =================================================================== -->
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden">
+      
+      <!-- Cabecera Corporativa con los Colores de Grupo Nouma -->
+      <div class="bg-[#07192f] p-5 sm:p-6 text-white border-b-4 border-[#0284c7]">
+        <div class="flex items-center justify-between gap-3">
+          <!-- Logo Oficial con Fallback Automático -->
+          <div class="bg-white px-3 py-1.5 rounded-xl shadow-sm inline-flex items-center">
+            <img src="{% static 'img/brand/logo-grupo-nouma.jpeg' %}" onerror="this.onerror=null; this.src='/assets/images/brand/logo-grupo-nouma.jpeg';" alt="Grupo Nouma" class="h-8 w-auto object-contain" />
+          </div>
+
+          <!-- Indicador de Credencial Activa -->
+          <div class="inline-flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 px-3 py-1 rounded-full text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
+            <span>Verificada</span>
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-center justify-between text-xs text-slate-300 border-t border-white/10 pt-3">
+          <span>Sistema Identiti</span>
+          <span class="font-mono font-bold text-sky-400">{{ empleado.codigo_credencial }}</span>
+        </div>
+      </div>
+
+      <!-- Cuerpo del Carnet -->
+      <div class="p-6 sm:p-8">
+        
+        <!-- Fotografía del Colaborador -->
+        <div class="flex flex-col items-center text-center">
+          <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden bg-slate-100 border-2 border-slate-200 shadow-sm p-1">
+            {% if empleado.foto_empleado and empleado.es_extension_valida %}
+              <img
+                src="{{ empleado.foto_empleado.url }}"
+                alt="{{ empleado.nombre_completo }}"
+                class="w-full h-full object-cover object-top rounded-xl"
+                onerror="if(!this.dataset.retry){ this.dataset.retry='1'; this.src=this.src.indexOf('/Identiti/')===-1 ? this.src.replace('/media/', '/Identiti/media/') : this.src.replace('/Identiti/media/', '/media/'); } else { this.onerror=null; this.src='{% static 'img/avatar.png' %}'; }" />
+            {% else %}
+              <img src="{% static 'img/avatar.png' %}" alt="{{ empleado.nombre_completo }}" class="w-full h-full object-cover rounded-xl" />
+            {% endif %}
+          </div>
+
+          <!-- Nombre y Cargo -->
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mt-4">
+            {{ empleado.nombre_completo }}
+          </h1>
+
+          <div class="mt-1.5 inline-flex items-center px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-semibold">
+            <span>{{ empleado.cargo_empleado }}</span>
+          </div>
+        </div>
+
+        <!-- Ficha de Datos Sencilla y Clara -->
+        <div class="mt-6 border border-slate-200 rounded-xl overflow-hidden divide-y divide-slate-100 text-xs">
+          
+          <div class="p-3 bg-slate-50/70 flex items-center justify-between gap-2">
+            <span class="font-medium text-slate-500">Nombre:</span>
+            <span class="font-semibold text-slate-800 text-right">{{ empleado.nombre_empleado }}</span>
+          </div>
+
+          <div class="p-3 bg-white flex items-center justify-between gap-2">
+            <span class="font-medium text-slate-500">Apellido:</span>
+            <span class="font-semibold text-slate-800 text-right">{{ empleado.apellido_empleado }}</span>
+          </div>
+
+          <div class="p-3 bg-slate-50/70 flex items-center justify-between gap-2">
+            <span class="font-medium text-slate-500">Cargo:</span>
+            <span class="font-semibold text-slate-800 text-right">{{ empleado.cargo_empleado }}</span>
+          </div>
+
+          <div class="p-3 bg-white flex items-center justify-between gap-2">
+            <span class="font-medium text-slate-500">Género:</span>
+            <span class="font-semibold text-slate-800 text-right capitalize">{{ empleado.genero_empleado }}</span>
+          </div>
+
+          <div class="p-3 bg-slate-50/70 flex items-center justify-between gap-2">
+            <span class="font-medium text-slate-500">Correo:</span>
+            <a href="mailto:{{ empleado.email_empleado }}" class="font-semibold text-sky-700 hover:text-sky-900 truncate max-w-[220px] text-right" title="{{ empleado.email_empleado }}">
+              {{ empleado.email_empleado }}
+            </a>
+          </div>
+
+          <div class="p-3 bg-white flex items-center justify-between gap-2">
+            <span class="font-medium text-slate-500">Teléfono:</span>
+            <div class="flex items-center gap-2">
+              <a href="tel:{{ empleado.telefono_url }}" class="font-semibold font-mono text-slate-800 hover:text-sky-700">
+                {{ empleado.telefono_empleado }}
+              </a>
+              {% if empleado.whatsapp_url %}
+              <a href="{{ empleado.whatsapp_url }}" target="_blank" rel="noopener" class="text-emerald-600 hover:text-emerald-700 p-0.5" title="Enviar WhatsApp">
+                <i class="bi bi-whatsapp text-sm"></i>
+              </a>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="p-3 bg-slate-50/70 flex items-center justify-between gap-2">
+            <span class="font-medium text-slate-500">Fecha de Emisión:</span>
+            <span class="font-medium text-slate-700 text-right">{{ empleado.created_at|date:"d \d\e F, Y"|default:"Vigente" }}</span>
+          </div>
+
+        </div>
+
+        <!-- Módulo de Código QR Nítido y Sencillo -->
+        {% if empleado.foto_qr and empleado.es_extension_valida_qr %}
+        <div class="mt-6 p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center text-center">
+          <p class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+            Código QR de Verificación
+          </p>
+          <div class="bg-white p-2 rounded-xl shadow-sm border border-slate-200">
+            <img
+              src="{{ empleado.foto_qr.url }}"
+              alt="Código QR de {{ empleado.nombre_completo }}"
+              class="w-32 h-32 object-contain"
+              onerror="if(!this.dataset.retry){ this.dataset.retry='1'; this.src=this.src.indexOf('/Identiti/')===-1 ? this.src.replace('/media/', '/Identiti/media/') : this.src.replace('/Identiti/media/', '/media/'); }" />
+          </div>
+          <p class="text-[11px] text-slate-500 mt-2">
+            Escanee este código para verificar la autenticidad en línea.
+          </p>
+        </div>
+        {% endif %}
+
+        <!-- Empresas y Filiales del Grupo -->
+        {% if empleado.empresas_fotos %}
+        <div class="mt-6 text-center">
+          <p class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3">
+            Estructura Corporativa Asignada
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            {% for foto in empleado.empresas_fotos %}
+            <div class="bg-white p-2 rounded-xl border border-slate-200 shadow-sm max-h-12 flex items-center justify-center">
+              <img
+                src="{{ foto.url }}"
+                alt="Empresa asociada"
+                class="max-h-8 w-auto object-contain"
+                onerror="if(!this.dataset.retry){ this.dataset.retry='1'; this.src=this.src.indexOf('/Identiti/')===-1 ? this.src.replace('/media/', '/Identiti/media/') : this.src.replace('/Identiti/media/', '/media/'); } else { this.parentElement.style.display='none'; }" />
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Botones de Acción Móvil -->
+        <div class="mt-7 flex flex-col sm:flex-row gap-2.5">
+          <a
+            href="?vcard=1"
+            class="flex-1 py-2.5 px-4 rounded-xl font-semibold text-xs text-white bg-[#07192f] hover:bg-[#0c2548] shadow-sm transition-all flex items-center justify-center gap-2">
+            <i class="bi bi-person-vcard text-sm"></i>
+            <span>Guardar en Contactos</span>
+          </a>
+          <button
+            type="button"
+            onclick="compartirCredencial()"
+            class="py-2.5 px-4 rounded-xl font-semibold text-xs text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 transition-all flex items-center justify-center gap-2">
+            <i class="bi bi-share text-sm"></i>
+            <span id="btn-share-text">Compartir</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Pie Institucional Sencillo -->
+      <div class="p-4 bg-slate-50 border-t border-slate-200 text-center text-[11px] text-slate-500">
+        <p class="font-semibold text-slate-700">&copy; 2026 Grupo Nouma &bull; Química Nouma C.A.</p>
+        <p class="mt-0.5">RIF: J-41304784-5 &bull; Valencia, Estado Carabobo, Venezuela</p>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function compartirCredencial() {
+    const url = window.location.href.split('?')[0];
+    const title = 'Credencial: {{ empleado.nombre_completo }}';
+    const text = 'Verificación oficial de carnet digital - Grupo Nouma';
+
+    if (navigator.share) {
+      navigator.share({ title, text, url }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(url).then(() => {
+        const span = document.getElementById('btn-share-text');
+        span.textContent = '¡Enlace Copiado!';
+        setTimeout(() => { span.textContent = 'Compartir'; }, 2000);
+      });
+    }
+  }
+</script>
+{% endblock %}

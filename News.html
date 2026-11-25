@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sala de Prensa y Noticias | Grupo Nouma</title>
+  <meta name="description" content="Actualidad corporativa, certificaciones, novedades de materias primas, comercio exterior y desarrollo de productos de Grupo Nouma." />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/images/favicons/favicon-16x16.png" />
+  <link rel="shortcut icon" href="./assets/images/favicons/favicon.ico" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./assets/css/tailwind.min.css" />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+
+<body id="news-page-root" class="min-h-screen flex flex-col antialiased">
+  <a href="#main-content" class="visually-hidden focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-sky-600 focus:text-white focus:font-bold focus:shadow-lg">Saltar al contenido principal</a>
+
+  <!-- Top Bar -->
+  <div class="bg-[#07192f] text-slate-300 text-xs border-b border-slate-800 hidden lg:block">
+    <div class="max-w-7xl mx-auto px-6 h-10 flex items-center justify-between">
+      <div class="flex items-center gap-5">
+        <span>Urb. Industrial La Quizanda, Valencia - Edo. Carabobo</span>
+        <span class="text-slate-600">|</span>
+        <a href="mailto:info@gruponouma.com" class="hover:text-white">info@gruponouma.com</a>
+      </div>
+      <div class="flex items-center gap-5">
+        <span>RIF: J-41304784-5</span>
+        <a href="https://webmail.gruponouma.com/" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:text-white font-semibold">
+          Webmail Corporativo
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header id="main-navbar" class="nav-glass sticky top-0 z-50 border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      <a href="./index.html" class="flex items-center gap-3 shrink-0" aria-label="Inicio Grupo Nouma">
+        <picture>
+          <source type="image/avif" srcset="./assets/images/brand/logo-grupo-nouma.avif" />
+          <source type="image/webp" srcset="./assets/images/brand/logo-grupo-nouma.webp" />
+          <img src="./assets/images/brand/logo-grupo-nouma.jpeg" alt="Grupo Nouma" width="1284" height="702" class="h-14 w-auto object-contain rounded" />
+        </picture>
+      </a>
+
+      <nav id="desktop-nav" class="hidden lg:flex items-center gap-1.5 text-sm font-semibold text-slate-700 relative p-1 rounded-2xl bg-slate-100/60 border border-slate-200/50" aria-label="Menú principal">
+        <span id="nav-floating-pill"></span>
+        <a href="./index.html#Inicio" class="nav-link-box">Inicio</a>
+        <a href="./index.html#Empresas" class="nav-link-box">Nuestras Empresas</a>
+        <a href="./index.html#Valores" class="nav-link-box">Valores</a>
+        <a href="./index.html#Soluciones" class="nav-link-box">Soluciones</a>
+        <a href="./News.html" class="nav-link-box active" aria-current="page">Sala de Prensa</a>
+        <a href="./index.html#TrabajaNosotros" class="nav-link-box">Trabaja con Nosotros</a>
+      </nav>
+
+      <div class="hidden lg:flex items-center gap-3">
+        <a href="./index.html#Contactanos"
+           class="btn-contact-gradient group inline-flex items-center gap-2.5 px-6 py-2.5 rounded-xl text-white text-sm font-bold">
+          <span>Contáctanos</span>
+          <svg aria-hidden="true" class="btn-arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+          </svg>
+        </a>
+      </div>
+
+      <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu-drawer" aria-label="Abrir menú"
+              class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-slate-700 hover:bg-slate-100">
+        <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Cajón de Navegación Móvil -->
+    <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white border-t border-slate-200 px-6 py-5 space-y-2 shadow-xl">
+      <a href="./index.html#Inicio" class="block py-2.5 px-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-sky-50 hover:text-sky-700 transition-colors">Inicio</a>
+      <a href="./index.html#Empresas" class="block py-2.5 px-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-sky-50 hover:text-sky-700 transition-colors">Nuestras Empresas</a>
+      <a href="./index.html#Valores" class="block py-2.5 px-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-sky-50 hover:text-sky-700 transition-colors">Valores Corporativos</a>
+      <a href="./index.html#Soluciones" class="block py-2.5 px-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-sky-50 hover:text-sky-700 transition-colors">Soluciones Integrales</a>
+      <a href="./News.html" aria-current="page" class="block py-2.5 px-3 rounded-xl text-base font-bold text-sky-700 bg-sky-50">Sala de Prensa y Noticias</a>
+      <a href="./index.html#TrabajaNosotros" class="block py-2.5 px-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-sky-50 hover:text-sky-700 transition-colors">Trabaja con Nosotros</a>
+      <div class="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
+        <a href="./index.html#Contactanos" class="btn-contact-gradient w-full text-center py-3 rounded-xl text-white font-bold text-sm">
+          Solicitar Cotización
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="flex-grow">
+    <!-- ===============================================================
+         VISTA 1: LISTADO DINÁMICO DE NOTICIAS
+         =============================================================== -->
+    <div id="news-list-view">
+      <section class="bg-[#07192f] text-white py-16 relative overflow-hidden">
+        <div class="pattern-grid absolute inset-0 pointer-events-none opacity-60"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-sky-400">Sala de Prensa Corporativa</span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold mt-2 mb-4">
+            Noticias, Actualidad y Conocimiento Industrial
+          </h1>
+          <p class="text-slate-300 max-w-2xl text-base sm:text-lg">
+            Mantente al día con los avances de nuestras operaciones, llegada de materias primas, análisis logísticos y programas de formación de Grupo Nouma.
+          </p>
+        </div>
+      </section>
+
+      <section class="py-12 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-6">
+          <!-- Barra de Filtros y Buscador -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+            <div id="news-category-pills" class="flex flex-wrap items-center gap-2"></div>
+            <search aria-label="Buscar noticias" class="relative w-full md:w-80">
+              <label for="news-search-input" class="visually-hidden">Buscar noticia o tema</label>
+              <input id="news-search-input" name="q" type="search" inputmode="search" spellcheck="false" autocorrect="off" autocapitalize="none" enterkeyhint="search" placeholder="Buscar noticia o tema..."
+                     class="w-full rounded-xl bg-white border border-slate-300 pl-10 pr-4 py-2.5 text-base sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+              <svg aria-hidden="true" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+            </search>
+          </div>
+
+          <!-- Cuadrícula Dinámica -->
+          <div id="news-full-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="col-span-full py-16 text-center text-slate-400 text-sm">
+              Cargando noticias desde la base de datos...
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ===============================================================
+         VISTA 2: LECTURA DE ARTÍCULO INDIVIDUAL (?slug=...)
+         =============================================================== -->
+    <div id="news-detail-view" class="hidden py-12 sm:py-16 bg-slate-50">
+      <div class="max-w-4xl mx-auto px-6">
+        <article id="news-article-container" class="bg-white rounded-3xl border border-slate-200 p-7 sm:p-12 shadow-sm">
+          <div class="py-16 text-center text-slate-400">Cargando artículo...</div>
+        </article>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-6 mt-16">
+        <h2 class="text-2xl font-extrabold text-slate-900 mb-6">Otras Publicaciones de Interés</h2>
+        <div id="news-related-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#07192f] text-slate-400 border-t border-slate-800 py-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <p>&copy; 2026 Grupo Nouma (J-41304784-5). Todos los derechos reservados.</p>
+      <div class="flex items-center gap-5">
+        <a href="./index.html" class="hover:text-white">Inicio</a>
+        <a href="./panel-noticias.html" class="hover:text-emerald-400">Administración de Prensa</a>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="./assets/js/main.js"></script>
+</body>
+</html>

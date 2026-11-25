@@ -1,0 +1,316 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Editar Carnet: {{ empleado.nombre_completo }} | Identiti Grupo Nouma{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-[#050e1d] text-slate-100 flex flex-col py-8 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-4xl mx-auto w-full">
+
+    <!-- Encabezado con Enlace Retorno -->
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <a href="{% url 'listar_empleados' %}" class="inline-flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-sky-400 transition-colors mb-2">
+          <i class="bi bi-arrow-left"></i>
+          <span>Volver a la lista de carnets</span>
+        </a>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Editar Carnet Corporativo</h1>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+          Actualice los datos o credenciales de <strong class="text-sky-400">{{ empleado.nombre_completo }}</strong> ({{ empleado.codigo_credencial }}).
+        </p>
+      </div>
+
+      <!-- Ver Carnet Público Directo -->
+      <a
+        href="{% url 'detalles_empleado' empleado.id %}"
+        target="_blank"
+        class="hidden sm:inline-flex items-center gap-2 py-2 px-3 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-400 border border-sky-500/20 text-xs font-semibold transition-colors"
+        title="Ver carnet público en vivo">
+        <i class="bi bi-eye"></i>
+        <span>Previsualizar</span>
+      </a>
+    </div>
+
+    <!-- Formulario Principal -->
+    <form method="POST" action="{% url 'actualizar_empleado' empleado.id %}" enctype="multipart/form-data" class="space-y-6">
+      {% csrf_token %}
+
+      <!-- Sección 1: Datos Personales y Laborales -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border border-white/10 shadow-xl space-y-6">
+        <div class="border-b border-white/10 pb-4">
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="bi bi-person-lines-fill text-sky-400"></i>
+            <span>Información del Colaborador</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+          <!-- Código de Credencial / Carnet -->
+          <div class="sm:col-span-2 p-4 rounded-xl bg-sky-500/10 border border-sky-400/30">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <label for="codigo_empleado" class="block text-xs font-bold text-sky-300 uppercase tracking-wider">
+                  Código de Carnet / Credencial Digital
+                </label>
+                <p class="text-[11px] text-slate-300 mt-0.5">
+                  Modifique este código para que coincida con el carnet físico o código QR impreso (ej. <span class="font-mono text-sky-400 font-bold">GN-000033</span> o <span class="font-mono text-sky-400 font-bold">33</span>).
+                </p>
+              </div>
+              <div class="w-full sm:w-60">
+                <input
+                  type="text"
+                  name="codigo_empleado"
+                  id="codigo_empleado"
+                  value="{{ empleado.codigo_credencial }}"
+                  placeholder="Ej. GN-000033"
+                  class="glass-input w-full px-4 py-2.5 rounded-xl text-sm font-mono font-bold text-sky-300 tracking-wider text-center border-sky-400/40 focus:border-sky-400 uppercase shadow-inner" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Nombre -->
+          <div>
+            <label for="nombre_empleado" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Nombres <span class="text-rose-400">*</span>
+            </label>
+            <input
+              type="text"
+              name="nombre_empleado"
+              id="nombre_empleado"
+              value="{{ empleado.nombre_empleado }}"
+              required
+              class="glass-input w-full px-4 py-2.5 rounded-xl text-sm text-white" />
+          </div>
+
+          <!-- Apellido -->
+          <div>
+            <label for="apellido_empleado" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Apellidos <span class="text-rose-400">*</span>
+            </label>
+            <input
+              type="text"
+              name="apellido_empleado"
+              id="apellido_empleado"
+              value="{{ empleado.apellido_empleado }}"
+              required
+              class="glass-input w-full px-4 py-2.5 rounded-xl text-sm text-white" />
+          </div>
+
+          <!-- Cargo -->
+          <div>
+            <label for="cargo_empleado" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Cargo / Posición <span class="text-rose-400">*</span>
+            </label>
+            <input
+              type="text"
+              name="cargo_empleado"
+              id="cargo_empleado"
+              value="{{ empleado.cargo_empleado }}"
+              required
+              class="glass-input w-full px-4 py-2.5 rounded-xl text-sm text-white" />
+          </div>
+
+          <!-- Género -->
+          <div>
+            <label for="genero_empleado" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Género
+            </label>
+            <select
+              name="genero_empleado"
+              id="genero_empleado"
+              class="glass-input w-full px-4 py-2.5 rounded-xl text-sm text-white bg-[#07192f]">
+              <option value="Masculino" {% if empleado.genero_empleado == 'Masculino' %}selected{% endif %}>Masculino</option>
+              <option value="Femenino" {% if empleado.genero_empleado == 'Femenino' %}selected{% endif %}>Femenino</option>
+              <option value="Otro" {% if empleado.genero_empleado == 'Otro' %}selected{% endif %}>Otro</option>
+            </select>
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label for="email_empleado" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Correo Electrónico <span class="text-rose-400">*</span>
+            </label>
+            <input
+              type="email"
+              name="email_empleado"
+              id="email_empleado"
+              value="{{ empleado.email_empleado }}"
+              required
+              class="glass-input w-full px-4 py-2.5 rounded-xl text-sm text-white" />
+          </div>
+
+          <!-- Teléfono -->
+          <div>
+            <label for="telefono_empleado" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+              Teléfono de Contacto <span class="text-rose-400">*</span>
+            </label>
+            <input
+              type="text"
+              name="telefono_empleado"
+              id="telefono_empleado"
+              value="{{ empleado.telefono_empleado }}"
+              required
+              class="glass-input w-full px-4 py-2.5 rounded-xl text-sm text-white" />
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Sección 2: Fotos, Código QR y Logos -->
+      <div class="glass-card rounded-2xl p-6 sm:p-8 border border-white/10 shadow-xl space-y-6">
+        <div class="border-b border-white/10 pb-4">
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="bi bi-images text-sky-400"></i>
+            <span>Fotografía, Código QR y Filiales</span>
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          
+          <!-- Foto del Empleado -->
+          <div class="space-y-3">
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
+              Fotografía del Colaborador
+            </label>
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/10 flex items-center gap-4">
+              <div class="w-16 h-16 rounded-full overflow-hidden bg-slate-800 border border-white/10 flex-shrink-0 flex items-center justify-center">
+                {% if empleado.foto_empleado and empleado.es_extension_valida %}
+                  <img
+                    id="preview-foto"
+                    src="{{ empleado.foto_empleado.url }}"
+                    alt="{{ empleado.nombre_completo }}"
+                    class="w-full h-full object-cover object-top"
+                    onerror="if(!this.dataset.retry){ this.dataset.retry='1'; this.src=this.src.indexOf('/Identiti/')===-1 ? this.src.replace('/media/', '/Identiti/media/') : this.src.replace('/Identiti/media/', '/media/'); } else { this.onerror=null; this.src='{% static 'img/avatar.png' %}'; }" />
+                {% else %}
+                  <img id="preview-foto" src="{% static 'img/avatar.png' %}" alt="Avatar" class="w-full h-full object-cover" />
+                {% endif %}
+              </div>
+              <div class="flex-1 min-w-0">
+                <input
+                  type="file"
+                  name="foto_empleado"
+                  id="foto_empleado"
+                  accept="image/*"
+                  onchange="previewImage(this, 'preview-foto')"
+                  class="block w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-600 file:text-white hover:file:bg-sky-500 cursor-pointer" />
+                <p class="text-[11px] text-slate-500 mt-1">Seleccione un archivo para reemplazar la foto actual.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Código QR -->
+          <div class="space-y-3">
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
+              Código QR de Verificación
+            </label>
+            <div class="p-4 rounded-xl bg-white/[0.02] border border-white/10 flex items-center gap-4">
+              <div class="w-16 h-16 rounded-xl bg-white p-1 border border-white/10 flex-shrink-0 flex items-center justify-center">
+                {% if empleado.foto_qr and empleado.es_extension_valida_qr %}
+                  <img
+                    id="preview-qr"
+                    src="{{ empleado.foto_qr.url }}"
+                    alt="Código QR"
+                    class="w-full h-full object-contain"
+                    onerror="if(!this.dataset.retry){ this.dataset.retry='1'; this.src=this.src.indexOf('/Identiti/')===-1 ? this.src.replace('/media/', '/Identiti/media/') : this.src.replace('/Identiti/media/', '/media/'); }" />
+                {% else %}
+                  <img id="preview-qr" src="{% static 'img/avatar.png' %}" alt="Sin QR" class="w-full h-full object-contain" />
+                {% endif %}
+              </div>
+              <div class="flex-1 min-w-0">
+                <input
+                  type="file"
+                  name="foto_qr"
+                  id="foto_qr"
+                  accept="image/*"
+                  onchange="previewImage(this, 'preview-qr')"
+                  class="block w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white/10 file:text-slate-200 hover:file:bg-white/20 cursor-pointer" />
+                <label class="inline-flex items-center gap-2 mt-2 text-xs text-sky-400 cursor-pointer">
+                  <input type="checkbox" name="regenerar_qr" value="1" class="rounded bg-slate-900 border-white/20 text-sky-500 focus:ring-sky-500" />
+                  <span>Regenerar QR automáticamente al guardar</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Logos de Empresas Asignadas -->
+        <div class="pt-4 border-t border-white/5 space-y-4">
+          <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
+            Logotipos de Empresas / Filiales Asignadas
+          </label>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-3 rounded-xl bg-white/[0.02] border border-white/5">
+              <label class="block text-[11px] text-slate-400 mb-1">Empresa Principal (Logo 1)</label>
+              {% if empleado.foto_empresa %}
+              <div class="mb-2 bg-white p-1 rounded max-w-fit">
+                <img
+                  src="{{ empleado.foto_empresa.url }}"
+                  alt="Logo 1 actual"
+                  class="h-6 w-auto object-contain"
+                  onerror="if(!this.dataset.retry){ this.dataset.retry='1'; this.src=this.src.indexOf('/Identiti/')===-1 ? this.src.replace('/media/', '/Identiti/media/') : this.src.replace('/Identiti/media/', '/media/'); } else { this.parentElement.style.display='none'; }" />
+              </div>
+              {% endif %}
+              <input
+                type="file"
+                name="fotos_empresa"
+                accept="image/*"
+                class="block w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white/10 file:text-slate-200 hover:file:bg-white/20" />
+            </div>
+
+            <div class="p-3 rounded-xl bg-white/[0.02] border border-white/5">
+              <label class="block text-[11px] text-slate-400 mb-1">Empresa Adicional (Logo 2)</label>
+              {% if empleado.foto_empresa2 %}
+              <div class="mb-2 bg-white p-1 rounded max-w-fit">
+                <img
+                  src="{{ empleado.foto_empresa2.url }}"
+                  alt="Logo 2 actual"
+                  class="h-6 w-auto object-contain"
+                  onerror="if(!this.dataset.retry){ this.dataset.retry='1'; this.src=this.src.indexOf('/Identiti/')===-1 ? this.src.replace('/media/', '/Identiti/media/') : this.src.replace('/Identiti/media/', '/media/'); } else { this.parentElement.style.display='none'; }" />
+              </div>
+              {% endif %}
+              <input
+                type="file"
+                name="2"
+                accept="image/*"
+                class="block w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-white/10 file:text-slate-200 hover:file:bg-white/20" />
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Botones de Acción -->
+      <div class="flex items-center justify-end gap-3 pt-4">
+        <a
+          href="{% url 'listar_empleados' %}"
+          class="py-3 px-5 rounded-xl font-semibold text-xs sm:text-sm text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
+          Cancelar
+        </a>
+        <button
+          type="submit"
+          class="py-3 px-6 rounded-xl font-semibold text-xs sm:text-sm text-white bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 shadow-lg shadow-sky-600/30 transition-all flex items-center gap-2">
+          <i class="bi bi-check-lg text-base"></i>
+          <span>Guardar Cambios</span>
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+<script>
+  function previewImage(input, previewId) {
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById(previewId).src = e.target.result;
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+</script>
+{% endblock %}
