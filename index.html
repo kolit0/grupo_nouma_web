@@ -19,14 +19,16 @@
   <link rel="apple-touch-icon" href="./assets/images/favicons/apple-touch-icon.png" />
   <link rel="shortcut icon" href="./assets/images/favicons/favicon.ico" />
 
-  <!-- Tipografía Corporativa Moderna -->
+  <!-- Tipografía Corporativa Moderna (Carga asíncrona no bloqueante) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
 
   <!-- Tailwind CSS Optimizado + Estilos Propios -->
-  <link rel="stylesheet" href="./assets/css/tailwind.min.css" />
-  <link rel="stylesheet" href="./assets/css/styles.css" />
+  <link rel="stylesheet" href="./assets/css/tailwind.min.css?v=20261127" />
+  <link rel="stylesheet" href="./assets/css/styles.min.css?v=20261127" />
 </head>
 
 <body id="Inicio" class="antialiased selection:bg-sky-600 selection:text-white">
@@ -81,8 +83,8 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
       <a href="./index.html" class="flex items-center gap-3 shrink-0" aria-label="Inicio Grupo Nouma">
         <picture>
-          <source type="image/avif" srcset="./assets/images/brand/logo-grupo-nouma.avif" />
-          <source type="image/webp" srcset="./assets/images/brand/logo-grupo-nouma.webp" />
+          <source type="image/avif" srcset="./assets/images/brand/logo-grupo-nouma-320w.avif 320w, ./assets/images/brand/logo-grupo-nouma.avif 1284w" sizes="112px" />
+          <source type="image/webp" srcset="./assets/images/brand/logo-grupo-nouma-320w.webp 320w, ./assets/images/brand/logo-grupo-nouma.webp 1284w" sizes="112px" />
           <img src="./assets/images/brand/logo-grupo-nouma.jpeg" alt="Grupo Nouma" width="1284" height="702" class="h-14 w-auto object-contain rounded" />
         </picture>
       </a>
@@ -143,8 +145,8 @@
   <main id="main-content" tabindex="-1">
   <section class="hero-industrial-bg relative overflow-hidden text-white">
     <picture>
-      <source type="image/avif" srcset="./assets/images/corporate/contenedor-logistica.avif" />
-      <source type="image/webp" srcset="./assets/images/corporate/contenedor-logistica.webp" />
+      <source type="image/avif" srcset="./assets/images/corporate/contenedor-logistica-640w.avif 640w, ./assets/images/corporate/contenedor-logistica-960w.avif 960w, ./assets/images/corporate/contenedor-logistica.avif 1600w" sizes="100vw" />
+      <source type="image/webp" srcset="./assets/images/corporate/contenedor-logistica-640w.webp 640w, ./assets/images/corporate/contenedor-logistica-960w.webp 960w, ./assets/images/corporate/contenedor-logistica.webp 1600w" sizes="100vw" />
       <img src="./assets/images/corporate/contenedor-logistica.jpg" alt="" width="1600" height="1066" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none" />
     </picture>
     <div class="hero-bg-overlay absolute inset-0 pointer-events-none"></div>
@@ -249,8 +251,8 @@
                 <!-- Imagen Limpia Sin Badges ni Indicadores -->
                 <div class="lg:col-span-5 relative h-64 sm:h-80 lg:h-auto min-h-[380px] overflow-hidden bg-slate-900 group">
                   <picture>
-                    <source type="image/avif" srcset="./assets/images/corporate/galpon-quimica.avif" />
-                    <source type="image/webp" srcset="./assets/images/corporate/galpon-quimica.webp" />
+                    <source type="image/avif" srcset="./assets/images/corporate/galpon-quimica-640w.avif 640w, ./assets/images/corporate/galpon-quimica-960w.avif 960w, ./assets/images/corporate/galpon-quimica.avif 1600w" sizes="(max-width: 1023px) 100vw, 480px" />
+                    <source type="image/webp" srcset="./assets/images/corporate/galpon-quimica-640w.webp 640w, ./assets/images/corporate/galpon-quimica-960w.webp 960w, ./assets/images/corporate/galpon-quimica.webp 1600w" sizes="(max-width: 1023px) 100vw, 480px" />
                     <img src="./assets/images/corporate/galpon-quimica.jpg" alt="Centro de Almacenamiento Química Nouma" width="1600" height="1200" loading="lazy"
                          class="slide-image w-full h-full object-cover transition-transform duration-700 ease-out" />
                   </picture>
@@ -262,8 +264,8 @@
                   <div>
                     <div class="h-20 sm:h-24 flex items-center mb-5">
                       <picture>
-                        <source type="image/avif" srcset="./assets/images/brand/logo-quimica-nouma.avif" />
-                        <source type="image/webp" srcset="./assets/images/brand/logo-quimica-nouma.webp" />
+                        <source type="image/avif" srcset="./assets/images/brand/logo-quimica-nouma-640w.avif 640w, ./assets/images/brand/logo-quimica-nouma.avif 2614w" sizes="320px" />
+                        <source type="image/webp" srcset="./assets/images/brand/logo-quimica-nouma-640w.webp 640w, ./assets/images/brand/logo-quimica-nouma.webp 2614w" sizes="320px" />
                         <img src="./assets/images/brand/logo-quimica-nouma.png" alt="Logo Química Nouma" width="2614" height="659" loading="lazy" class="max-h-16 sm:max-h-20 w-auto object-contain" />
                       </picture>
                     </div>
@@ -324,8 +326,8 @@
                 <!-- Imagen Limpia Sin Badges ni Indicadores -->
                 <div class="lg:col-span-5 relative h-64 sm:h-80 lg:h-auto min-h-[380px] overflow-hidden bg-slate-900 group">
                   <picture>
-                    <source type="image/avif" srcset="./assets/images/corporate/contenedor-logistica.avif" />
-                    <source type="image/webp" srcset="./assets/images/corporate/contenedor-logistica.webp" />
+                    <source type="image/avif" srcset="./assets/images/corporate/contenedor-logistica-640w.avif 640w, ./assets/images/corporate/contenedor-logistica-960w.avif 960w, ./assets/images/corporate/contenedor-logistica.avif 1600w" sizes="(max-width: 1023px) 100vw, 480px" />
+                    <source type="image/webp" srcset="./assets/images/corporate/contenedor-logistica-640w.webp 640w, ./assets/images/corporate/contenedor-logistica-960w.webp 960w, ./assets/images/corporate/contenedor-logistica.webp 1600w" sizes="(max-width: 1023px) 100vw, 480px" />
                     <img src="./assets/images/corporate/contenedor-logistica.jpg" alt="Operaciones Marítimas Nouma Trading & Logistics" width="1600" height="1066" fetchpriority="low" loading="lazy"
                          class="slide-image w-full h-full object-cover transition-transform duration-700 ease-out" />
                   </picture>
@@ -498,8 +500,8 @@
           </p>
           <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-md">
             <picture>
-              <source type="image/avif" srcset="./assets/images/corporate/descarga-operaciones.avif" />
-              <source type="image/webp" srcset="./assets/images/corporate/descarga-operaciones.webp" />
+              <source type="image/avif" srcset="./assets/images/corporate/descarga-operaciones-640w.avif 640w, ./assets/images/corporate/descarga-operaciones-960w.avif 960w, ./assets/images/corporate/descarga-operaciones.avif 1600w" sizes="(max-width: 1023px) 100vw, 480px" />
+              <source type="image/webp" srcset="./assets/images/corporate/descarga-operaciones-640w.webp 640w, ./assets/images/corporate/descarga-operaciones-960w.webp 960w, ./assets/images/corporate/descarga-operaciones.webp 1600w" sizes="(max-width: 1023px) 100vw, 480px" />
               <img src="./assets/images/corporate/descarga-operaciones.jpg" alt="Operaciones Logísticas Grupo Nouma" width="1600" height="1066" loading="lazy" class="w-full h-64 object-cover" />
             </picture>
           </div>
@@ -725,8 +727,8 @@
           <!-- Tarjeta Talento -->
           <div class="relative rounded-3xl overflow-hidden text-white p-7 bg-slate-900">
             <picture>
-              <source type="image/avif" srcset="./assets/images/corporate/contratar-equipo.avif" />
-              <source type="image/webp" srcset="./assets/images/corporate/contratar-equipo.webp" />
+              <source type="image/avif" srcset="./assets/images/corporate/contratar-equipo-640w.avif 640w, ./assets/images/corporate/contratar-equipo-960w.avif 960w, ./assets/images/corporate/contratar-equipo.avif 1920w" sizes="(max-width: 1023px) 100vw, 480px" />
+              <source type="image/webp" srcset="./assets/images/corporate/contratar-equipo-640w.webp 640w, ./assets/images/corporate/contratar-equipo-960w.webp 960w, ./assets/images/corporate/contratar-equipo.webp 1920w" sizes="(max-width: 1023px) 100vw, 480px" />
               <img src="./assets/images/corporate/contratar-equipo.jpg" alt="Talento Grupo Nouma" width="1920" height="720" loading="lazy"
                    class="absolute inset-0 w-full h-full object-cover opacity-25" />
             </picture>
@@ -856,8 +858,8 @@
         <div class="lg:col-span-4">
           <a href="./index.html" class="inline-block bg-white p-2.5 rounded-xl mb-5">
             <picture>
-              <source type="image/avif" srcset="./assets/images/brand/logo-grupo-nouma.avif" />
-              <source type="image/webp" srcset="./assets/images/brand/logo-grupo-nouma.webp" />
+              <source type="image/avif" srcset="./assets/images/brand/logo-grupo-nouma-320w.avif 320w, ./assets/images/brand/logo-grupo-nouma.avif 1284w" sizes="112px" />
+              <source type="image/webp" srcset="./assets/images/brand/logo-grupo-nouma-320w.webp 320w, ./assets/images/brand/logo-grupo-nouma.webp 1284w" sizes="112px" />
               <img src="./assets/images/brand/logo-grupo-nouma.jpeg" alt="Grupo Nouma" width="1284" height="702" loading="lazy" class="h-14 w-auto object-contain" />
             </picture>
           </a>
@@ -927,6 +929,6 @@
     </div>
   </footer>
 
-  <script defer src="./assets/js/main.js"></script>
+  <script defer src="./assets/js/main.min.js?v=20261127"></script>
 </body>
 </html>

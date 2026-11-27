@@ -1,6 +1,8 @@
 asgiref>=3.7.2
 Django>=4.2.4,<5.0
 PyMySQL>=1.1.0
+psycopg2-binary>=2.9.9
+qrcode>=7.4.2
 et-xmlfile>=1.1.0
 openpyxl>=3.1.2
 pandas>=2.1.0

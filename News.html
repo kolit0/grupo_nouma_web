@@ -12,10 +12,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
 
-  <link rel="stylesheet" href="./assets/css/tailwind.min.css" />
-  <link rel="stylesheet" href="./assets/css/styles.css" />
+  <link rel="stylesheet" href="./assets/css/tailwind.min.css?v=20261127" />
+  <link rel="stylesheet" href="./assets/css/styles.min.css?v=20261127" />
 </head>
 
 <body id="news-page-root" class="min-h-screen flex flex-col antialiased">
@@ -43,8 +45,8 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
       <a href="./index.html" class="flex items-center gap-3 shrink-0" aria-label="Inicio Grupo Nouma">
         <picture>
-          <source type="image/avif" srcset="./assets/images/brand/logo-grupo-nouma.avif" />
-          <source type="image/webp" srcset="./assets/images/brand/logo-grupo-nouma.webp" />
+          <source type="image/avif" srcset="./assets/images/brand/logo-grupo-nouma-320w.avif 320w, ./assets/images/brand/logo-grupo-nouma.avif 1284w" sizes="112px" />
+          <source type="image/webp" srcset="./assets/images/brand/logo-grupo-nouma-320w.webp 320w, ./assets/images/brand/logo-grupo-nouma.webp 1284w" sizes="112px" />
           <img src="./assets/images/brand/logo-grupo-nouma.jpeg" alt="Grupo Nouma" width="1284" height="702" class="h-14 w-auto object-contain rounded" />
         </picture>
       </a>
@@ -164,6 +166,6 @@
     </div>
   </footer>
 
-  <script defer src="./assets/js/main.js"></script>
+  <script defer src="./assets/js/main.min.js?v=20261127"></script>
 </body>
 </html>

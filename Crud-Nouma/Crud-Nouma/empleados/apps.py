@@ -16,6 +16,12 @@ def auto_ensure_columns(sender, **kwargs):
                 cursor.execute("SHOW COLUMNS FROM empleados LIKE 'codigo_empleado';")
                 if not cursor.fetchone():
                     cursor.execute("ALTER TABLE empleados ADD COLUMN codigo_empleado VARCHAR(50) NULL;")
+            elif connection.vendor == 'postgresql':
+                cursor.execute(
+                    "SELECT 1 FROM information_schema.columns WHERE table_name = 'empleados' AND column_name = 'codigo_empleado';"
+                )
+                if not cursor.fetchone():
+                    cursor.execute("ALTER TABLE empleados ADD COLUMN codigo_empleado VARCHAR(50) NULL;")
     except Exception:
         pass
 
