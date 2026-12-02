@@ -1,0 +1,6 @@
+# Bloquear acceso web directo a secretos, código fuente, locks y SQL
+<FilesMatch "^(\.env|\.env\.example|\.gitignore|\.sync_.*\.lock|schema_mysql\.sql|requirements\.txt|README\.md|ANTIGRAVITY_INSTRUCTIONS\.md|.*\.py)$">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes

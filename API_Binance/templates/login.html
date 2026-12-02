@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tesorería Binance | Grupo Nouma</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='favicon-32x32.png') }}" />
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='favicon-16x16.png') }}" />
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}" />
+  <style>
+    :root {
+      --bg-base: #071324;
+      --bg-glow: rgba(14, 165, 233, 0.14);
+      --card-bg: #0d1e36;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-footer: #64748b;
+      --accent-cyan: #0ea5e9;
+      --btn-start: #06b6d4;
+      --btn-end: #0284c7;
+      --input-bg: #ffffff;
+      --input-text: #0f172a;
+      --input-icon: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 0%, var(--bg-glow), transparent 55%), var(--bg-base);
+      color: var(--text-main);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 2.5rem 2.25rem 2rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    .brand-badge {
+      width: fit-content;
+      margin: 0 auto 1.5rem;
+      padding: 0.65rem 1.25rem;
+      background: #ffffff;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-badge img {
+      display: block;
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    h1 {
+      margin: 0 0 0.4rem;
+      text-align: center;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      margin: 0 0 2rem;
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+    }
+
+    .err {
+      background: rgba(127, 29, 29, 0.65);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fecaca;
+      padding: 0.75rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .field {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 0.9rem;
+      width: 18px;
+      height: 18px;
+      color: var(--input-icon);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.7rem 2.75rem 0.7rem 2.65rem;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      background: var(--input-bg);
+      color: var(--input-text);
+      font: inherit;
+      font-size: max(1rem, 1em);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus-visible,
+    input[type="password"]:focus-visible {
+      outline: none;
+      border-color: var(--btn-end);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.28);
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 0.5rem;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--input-icon);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .toggle-pw:hover {
+      color: #475569;
+    }
+
+    .toggle-pw:focus-visible {
+      outline: 2px solid var(--btn-end);
+      outline-offset: 1px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 0.5rem;
+      padding: 0.8rem 1rem;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--btn-start) 0%, var(--btn-end) 100%);
+      color: #ffffff;
+      font: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 10px 24px -6px rgba(2, 132, 199, 0.55);
+      transition: filter 0.15s ease, transform 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .submit-btn:active {
+      transform: translateY(1px);
+    }
+
+    .submit-btn:focus-visible {
+      outline: 3px solid #7dd3fc;
+      outline-offset: 2px;
+    }
+
+    .divider {
+      margin: 1.75rem 0 1.25rem;
+      border: 0;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .back-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.15s ease;
+    }
+
+    .back-link:hover {
+      color: var(--text-main);
+    }
+
+    .page-footer {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-footer);
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand-badge">
+      <picture>
+        <source srcset="{{ url_for('static', filename='logo-grupo-nouma-320w.avif') }}" type="image/avif" />
+        <source srcset="{{ url_for('static', filename='logo-grupo-nouma-320w.webp') }}" type="image/webp" />
+        <img src="{{ url_for('static', filename='logo-grupo-nouma.jpeg') }}" alt="Grupo Nouma" width="140" height="46" decoding="async" />
+      </picture>
+    </div>
+
+    <h1>Panel Binance</h1>
+    <p class="subtitle">Gestión de movimientos y saldos</p>
+
+    {% if error %}
+      <div class="err" role="alert" aria-live="polite">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('login') }}" autocomplete="on">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+
+      <div class="field">
+        <label for="username">Usuario Administrador</label>
+        <div class="input-wrap">
+          <span class="input-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 20c1.8-3.8 5-5.5 8-5.5s6.2 1.7 8 5.5"></path>
+            </svg>
+          </span>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            autocomplete="username"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Contraseña</label>
+        <div class="input-wrap">
+          <span class="input-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="9" rx="2"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+          </span>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            enterkeyhint="done"
+            required
+          />
+          <button
+            id="togglePassword"
+            class="toggle-pw"
+            type="button"
+            aria-pressed="false"
+            aria-label="Mostrar contraseña"
+          >
+            <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"></path>
+              <circle cx="12" cy="12" r="2.5"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">
+        <span>Ingresar al Sistema</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </form>
+
+    <hr class="divider" />
+
+    <a href="/" class="back-link">
+      <span aria-hidden="true">←</span>
+      <span>Volver al portal corporativo</span>
+    </a>
+  </main>
+
+  <footer class="page-footer">
+    © 2026 Grupo Nouma • Acceso restringido para personal autorizado
+  </footer>
+
+  <script>
+    const pwInput = document.getElementById("password");
+    const toggleBtn = document.getElementById("togglePassword");
+    toggleBtn.addEventListener("click", () => {
+      const showing = pwInput.type === "text";
+      pwInput.type = showing ? "password" : "text";
+      toggleBtn.setAttribute("aria-pressed", String(!showing));
+      toggleBtn.setAttribute("aria-label", showing ? "Mostrar contraseña" : "Ocultar contraseña");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movimientos Binance | Grupo Nouma</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='favicon-32x32.png') }}" />
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='favicon-16x16.png') }}" />
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='apple-touch-icon.png') }}" />
+  <style>
+    :root {
+      --nav-bg: #08182e;
+      --nav-border: rgba(255, 255, 255, 0.08);
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --cyan: #38bdf8;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --rose: #e11d48;
+      --rose-hover: #be123c;
+      --blue-soft: #eff6ff;
+      --blue-text: #1d4ed8;
+      --green-soft: #dcfce7;
+      --green-text: #15803d;
+      --red-soft: #fee2e2;
+      --red-text: #b91c1c;
+      --amber-soft: #fef3c7;
+      --amber-text: #b45309;
+      --slate-soft: #f1f5f9;
+      --slate-text: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+    }
+
+    /* Barra superior estilo Gestor Corporativo */
+    header.topbar {
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--nav-border);
+      color: #ffffff;
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .brand-pill {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 0.35rem 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .brand-pill img {
+      display: block;
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      color: var(--cyan);
+      font-weight: 500;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-nav-link:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    .btn-logout {
+      padding: 0.5rem 1rem;
+      border: 0;
+      border-radius: 10px;
+      background: var(--rose);
+      color: #ffffff;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-logout:hover {
+      background: var(--rose-hover);
+    }
+
+    /* Contenedor principal */
+    main.container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1.75rem 1.5rem 2.5rem;
+    }
+
+    /* Barra de pestañas y acciones (estilo Consola de Noticias) */
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .segmented-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.28rem;
+      background: #e2e8f0;
+      border-radius: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--slate-text);
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.1rem;
+      border: 0;
+      border-radius: 10px;
+      background: var(--emerald);
+      color: #ffffff;
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-hover);
+    }
+
+    /* Tarjetas de saldos */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.05rem 1.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .card.highlight {
+      border-left: 4px solid var(--emerald);
+    }
+
+    .card small {
+      color: var(--muted);
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+    }
+
+    .card strong {
+      font-size: 1.35rem;
+      color: var(--text);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .card .sub-meta {
+      margin-top: 0.3rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 500;
+    }
+
+    .sync-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--slate-text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .sync-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .sync-dot.ok {
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .sync-dot.warn {
+      background: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    }
+
+    /* Filtros */
+    .filters-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    select,
+    input[type="text"],
+    input[type="search"] {
+      padding: 0.55rem 0.85rem;
+      min-height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.88rem;
+    }
+
+    select:focus-visible,
+    input:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #0284c7;
+      outline-offset: 2px;
+    }
+
+    /* Tabla principal estilo Consola de Noticias */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    thead th {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .cell-main {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cell-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-in,
+    .badge-ok {
+      background: var(--green-soft);
+      color: var(--green-text);
+    }
+
+    .badge-out,
+    .badge-err {
+      background: var(--red-soft);
+      color: var(--red-text);
+    }
+
+    .badge-pending {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    .badge-internal {
+      background: var(--slate-soft);
+      color: var(--slate-text);
+    }
+
+    .btn-edit {
+      padding: 0.32rem 0.72rem;
+      border: 0;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      color: var(--blue-text);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 0.45rem;
+      transition: filter 0.15s ease;
+    }
+
+    .btn-edit:hover {
+      filter: brightness(0.95);
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.83rem;
+    }
+
+    .amount-in {
+      color: var(--green-text);
+      font-weight: 700;
+    }
+
+    .amount-out {
+      color: var(--red-text);
+      font-weight: 700;
+    }
+
+    .table-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.85rem 1.1rem;
+      background: var(--surface-subtle);
+      border-top: 1px solid var(--border);
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .pager {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-page {
+      padding: 0.4rem 0.8rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-page:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-pill">
+          <picture>
+            <source srcset="{{ url_for('static', filename='logo-grupo-nouma-320w.avif') }}" type="image/avif" />
+            <source srcset="{{ url_for('static', filename='logo-grupo-nouma-320w.webp') }}" type="image/webp" />
+            <img src="{{ url_for('static', filename='logo-grupo-nouma.jpeg') }}" alt="Grupo Nouma" width="92" height="30" />
+          </picture>
+        </div>
+        <div>
+          <div class="brand-title">Tesorería Binance</div>
+          <div class="brand-sub">{{ user_name }} ({{ user_role }}) · Solo Lectura BD</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a href="/" class="btn-nav-link">Portal Corporativo ↗</a>
+        <form method="POST" action="{{ url_for('logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+          <button type="submit" class="btn-logout">Cerrar Sesión</button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar-row">
+      <div class="segmented-tabs" role="tablist" aria-label="Filtro rápido por tipo de movimiento">
+        <button type="button" class="tab-btn active" data-direction="">Todos los Movimientos</button>
+        <button type="button" class="tab-btn" data-direction="IN">Entradas (Ingresos)</button>
+        <button type="button" class="tab-btn" data-direction="OUT">Salidas (Egresos)</button>
+        <button type="button" class="tab-btn" data-direction="INTERNAL">Transferencias Internas</button>
+      </div>
+
+      <button type="button" id="btnRefresh" class="btn-primary">↻ Actualizar Vista</button>
+    </div>
+
+    <section class="grid" id="balancesGrid" aria-live="polite">
+      <div class="card highlight"><small>Cargando saldos...</small><strong>—</strong></div>
+    </section>
+
+    <div class="sync-bar" id="syncStatus" aria-live="polite">
+      <span class="sync-dot warn"></span>
+      <span>Verificando última actualización...</span>
+    </div>
+
+    <section class="filters-card">
+      <search>
+        <form id="filterForm" class="filters">
+          <select id="fChannel" aria-label="Canal de operación">
+            <option value="">Todos los canales</option>
+            <option value="CRYPTO_DEPOSIT">Depósitos Cripto</option>
+            <option value="CRYPTO_WITHDRAW">Retiros Cripto</option>
+            <option value="BINANCE_PAY">Binance Pay</option>
+            <option value="P2P">P2P (C2C)</option>
+            <option value="CONVERT">Binance Convert</option>
+            <option value="INTERNAL_TRANSFER">Transferencias Internas</option>
+            <option value="FIAT_ORDER">Fiat Orders</option>
+            <option value="FIAT_PAYMENT">Fiat Payments</option>
+            <option value="DIVIDEND">Dividendos</option>
+          </select>
+          <input id="fAsset" type="text" placeholder="Moneda (ej. USDT)" style="width:150px" />
+          <input id="fSearch" type="search" placeholder="Buscar confirmación, persona o entidad..." style="flex:1;min-width:240px" />
+          <button type="submit" class="btn-primary">Filtrar</button>
+        </form>
+      </search>
+    </section>
+
+    <section class="table-card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha (UTC)</th>
+              <th>Tipo</th>
+              <th>Canal / Método</th>
+              <th>Efectuado por</th>
+              <th>Monto</th>
+              <th>Comisión</th>
+              <th>Saldo Resultante (Est.)</th>
+              <th>N° Confirmación</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="txBody" aria-live="polite">
+            <tr><td colspan="9" style="color:var(--muted)">Cargando movimientos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span id="pagerInfo">Mostrando 0 movimientos</span>
+        <div class="pager">
+          <button type="button" id="btnPrev" class="btn-page" disabled>← Anterior</button>
+          <button type="button" id="btnNext" class="btn-page" disabled>Siguiente →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const CSRF = "{{ csrf_token }}";
+    const IS_ADMIN = "{{ user_role }}" === "ADMIN";
+    const URL_OVERVIEW = "{{ url_for('api_overview') }}";
+    const URL_TX = "{{ url_for('api_transactions') }}";
+    const URL_ATTR_BASE = "{{ url_for('api_transactions') }}";
+
+    let currentDirection = "";
+    let currentPage = 1;
+    let totalPages = 1;
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (s) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[s]));
+    }
+
+    function statusBadgeClass(st) {
+      if (st === "COMPLETED") return "badge-ok";
+      if (st === "PENDING") return "badge-pending";
+      return "badge-err";
+    }
+
+    async function loadOverview() {
+      const res = await fetch(URL_OVERVIEW);
+      if (res.status === 401) return location.reload();
+      const data = await res.json();
+
+      let html = `
+        <div class="card highlight">
+          <small>Saldo Total Estimado (USDT)</small>
+          <strong>${Number(data.total_usdt).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USDT</strong>
+          <div class="sub-meta">Consolidado de billeteras activas</div>
+        </div>`;
+
+      for (const a of data.assets.slice(0, 5)) {
+        html += `
+          <div class="card">
+            <small>Saldo ${esc(a.asset)}</small>
+            <strong>${Number(a.total_amount).toFixed(4)} ${esc(a.asset)}</strong>
+            <div class="sub-meta">Disponible: ${Number(a.free_amount).toFixed(4)}</div>
+          </div>`;
+      }
+      document.getElementById("balancesGrid").innerHTML = html;
+
+      const validDates = data.sync_status
+        .map((s) => s.last_synced_at)
+        .filter(Boolean)
+        .map((str) => new Date(str.replace(" ", "T").replace(" UTC", "Z")))
+        .filter((d) => !Number.isNaN(d.getTime()))
+        .sort((a, b) => b - a);
+
+      const hasErrors = data.sync_status.some((s) => s.status === "ERROR");
+      const syncEl = document.getElementById("syncStatus");
+
+      if (!validDates.length) {
+        syncEl.innerHTML = `<span class="sync-dot warn"></span><span><strong>Esperando primera actualización</strong> · Los datos se mostrarán en unos minutos.</span>`;
+      } else {
+        const formatted = new Intl.DateTimeFormat("es-VE", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: true,
+        }).format(validDates[0]);
+
+        if (hasErrors) {
+          syncEl.innerHTML = `<span class="sync-dot warn"></span><span><strong>Actualización parcial</strong> · Última revisión: ${esc(formatted)}</span>`;
+        } else {
+          syncEl.innerHTML = `<span class="sync-dot ok"></span><span><strong>Información al día</strong> · Última actualización: ${esc(formatted)}</span>`;
+        }
+      }
+    }
+
+    async function loadTransactions(page = 1) {
+      currentPage = page;
+      const params = new URLSearchParams({
+        page,
+        per_page: 50,
+        direction: currentDirection,
+        channel: document.getElementById("fChannel").value,
+        asset: document.getElementById("fAsset").value.trim(),
+        q: document.getElementById("fSearch").value.trim(),
+      });
+
+      const res = await fetch(`${URL_TX}?${params}`);
+      if (res.status === 401) return location.reload();
+      const data = await res.json();
+
+      totalPages = Math.max(1, Math.ceil((data.total || 0) / (data.per_page || 50)));
+      document.getElementById("pagerInfo").textContent =
+        `Página ${data.page} de ${totalPages} · ${data.total} movimiento(s)`;
+      document.getElementById("btnPrev").disabled = data.page <= 1;
+      document.getElementById("btnNext").disabled = data.page >= totalPages;
+
+      const tbody = document.getElementById("txBody");
+      if (!data.items.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="color:var(--muted);text-align:center;padding:2rem;">Sin movimientos para los filtros seleccionados.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = data.items.map((tx) => {
+        const dirCls = tx.direction === "IN" ? "badge-in" : (tx.direction === "OUT" ? "badge-out" : "badge-internal");
+        const amtCls = tx.direction === "IN" ? "amount-in" : (tx.direction === "OUT" ? "amount-out" : "");
+        const sign = tx.direction === "IN" ? "+" : (tx.direction === "OUT" ? "-" : "");
+        const editBtn = IS_ADMIN
+          ? `<button type="button" class="btn-edit" data-edit-id="${tx.id}" data-current="${esc(tx.attributed_entity || "")}">Editar</button>`
+          : "";
+
+        return `<tr>
+          <td class="mono">${esc(tx.occurred_at)}</td>
+          <td><span class="badge ${dirCls}">${esc(tx.direction)}</span></td>
+          <td>
+            <div class="cell-main">${esc(tx.source_channel)}</div>
+            <div class="cell-sub">${esc(tx.network_or_method || "—")}</div>
+          </td>
+          <td><span class="cell-main">${esc(tx.efectuado_por)}</span>${editBtn}</td>
+          <td class="mono ${amtCls}">${sign}${Number(tx.amount).toFixed(4)} ${esc(tx.asset)}</td>
+          <td class="mono">${Number(tx.fee).toFixed(4)}</td>
+          <td class="mono"><strong>${Number(tx.estimated_balance_after).toFixed(4)} ${esc(tx.asset)}</strong></td>
+          <td class="mono" title="${esc(tx.confirmation_ref)}">${esc(tx.confirmation_ref).slice(0, 22)}${tx.confirmation_ref.length > 22 ? "…" : ""}</td>
+          <td><span class="badge ${statusBadgeClass(tx.status)}">${esc(tx.status)}</span></td>
+        </tr>`;
+      }).join("");
+    }
+
+    async function editActor(id, current) {
+      const val = prompt("Asignar cliente / factura a esta transacción:", current);
+      if (val === null) return;
+      const res = await fetch(`${URL_ATTR_BASE}/${id}/attribute`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-CSRF-Token": CSRF },
+        body: JSON.stringify({ attributed_entity: val }),
+      });
+      if (res.ok) loadTransactions(currentPage);
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentDirection = btn.dataset.direction || "";
+        loadTransactions(1);
+      });
+    });
+
+    document.getElementById("filterForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      loadTransactions(1);
+    });
+
+    document.getElementById("btnRefresh").addEventListener("click", () => {
+      loadOverview();
+      loadTransactions(currentPage);
+    });
+
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      if (currentPage > 1) loadTransactions(currentPage - 1);
+    });
+
+    document.getElementById("btnNext").addEventListener("click", () => {
+      if (currentPage < totalPages) loadTransactions(currentPage + 1);
+    });
+
+    document.getElementById("txBody").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-edit-id]");
+      if (!btn) return;
+      editActor(btn.dataset.editId, btn.dataset.current || "");
+    });
+
+    loadOverview();
+    loadTransactions(1);
+  </script>
+</body>
+</html>

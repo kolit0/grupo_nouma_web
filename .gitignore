@@ -26,6 +26,8 @@ __pycache__/
 *.pem
 api/data/.secret_key
 api/.env
+API_Binance/.env
+API_Binance/.sync_*.lock
 
 # Bases de datos locales de desarrollo (en cPanel se usa MySQL)
 *.sqlite
@@ -38,6 +40,7 @@ Identiti/db.sqlite3
 # Archivos temporales y de medios no rastreados
 media/temp/
 *.tmp
+*.zip
 
 # Registros de log y depuración
 error_log
@@ -68,3 +71,6 @@ Thumbs.db
 check_bounds.ps1
 crop_check.ps1
 crop_logo.ps1
+
+
+repo-auditoria.md
